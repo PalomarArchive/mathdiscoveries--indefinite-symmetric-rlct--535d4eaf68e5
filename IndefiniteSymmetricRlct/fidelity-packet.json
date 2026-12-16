@@ -1,0 +1,424 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.HasRealInertiaSignature",
+      "type": "{N : ℕ} → Matrix (Fin N) (Fin N) ℝ → ℕ → ℕ → Prop",
+      "value": "fun {N : ℕ} (M₀ : Matrix (Fin N) (Fin N) ℝ) (rPlus rMinus : ℕ) =>\n  rPlus + rMinus ≤ N ∧\n    ∃ (G : Matrix (Fin N) (Fin N) ℝ),\n      IsUnit G.det ∧ G.transpose * M₀ * G = IndefiniteSymmetricRlct.stdInertiaMatrix N rPlus rMinus"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.HasVolumeScaling",
+      "type": "{E : Type u_1} → [inst : MeasurableSpace E] → MeasureTheory.Measure E → (E → ℝ) → Set E → ℝ → ℕ → Prop",
+      "value": "fun {E : Type u_1} [MeasurableSpace E] (μ : MeasureTheory.Measure E) (K : E → ℝ) (W₀ : Set E) (lam : ℝ) (m : ℕ) =>\n  1 ≤ m ∧\n    ∃ (c₁ : ℝ) (c₂ : ℝ) (ε₀ : ℝ),\n      0 < c₁ ∧\n        c₁ ≤ c₂ ∧\n          0 < ε₀ ∧\n            ε₀ < 1 / 2 ∧\n              ∀ (ε : ℝ),\n                0 < ε →\n                  ε < ε₀ →\n                    ENNReal.ofReal (c₁ * ε ^ lam * (-Real.log ε) ^ (m - 1)) ≤ μ {w : E | w ∈ W₀ ∧ K w ≤ ε} ∧\n                      μ {w : E | w ∈ W₀ ∧ K w ≤ ε} ≤ ENNReal.ofReal (c₂ * ε ^ lam * (-Real.log ε) ^ (m - 1))",
+      "value_typed": "fun {E : Type u_1} [MeasurableSpace E] (μ : MeasureTheory.Measure E) (K : E → ℝ) (W₀ : Set E) (lam : ℝ) (m : ℕ) =>\n  1 ≤ m ∧\n    ∃ (c₁ : ℝ) (c₂ : ℝ) (ε₀ : ℝ),\n      0 < c₁ ∧\n        c₁ ≤ c₂ ∧\n          0 < ε₀ ∧\n            ε₀ < 1 / 2 ∧\n              ∀ (ε : ℝ),\n                0 < ε →\n                  ε < ε₀ →\n                    ENNReal.ofReal (c₁ * ε ^ lam * (-Real.log ε) ^ (m - 1)) ≤\n                        (μ : Set E → ENNReal) {w : E | w ∈ W₀ ∧ K w ≤ ε} ∧\n                      (μ : Set E → ENNReal) {w : E | w ∈ W₀ ∧ K w ≤ ε} ≤\n                        ENNReal.ofReal (c₂ * ε ^ lam * (-Real.log ε) ^ (m - 1))"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.bilinearMLPLoss",
+      "type": "{H N : ℕ} → Matrix (Fin N) (Fin N) ℝ → Matrix (Fin H) (Fin N) ℝ × Matrix (Fin H) (Fin N) ℝ → ℝ",
+      "value": "fun {H N : ℕ} (M₀ : Matrix (Fin N) (Fin N) ℝ) (w : Matrix (Fin H) (Fin N) ℝ × Matrix (Fin H) (Fin N) ℝ) =>\n  IndefiniteSymmetricRlct.gaussianQuadPopLoss (IndefiniteSymmetricRlct.bilinearSymMap w.1 w.2 - M₀)"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.bilinearSymMap",
+      "type": "{H N : ℕ} → Matrix (Fin H) (Fin N) ℝ → Matrix (Fin H) (Fin N) ℝ → Matrix (Fin N) (Fin N) ℝ",
+      "value": "fun {H N : ℕ} (A B : Matrix (Fin H) (Fin N) ℝ) => (1 / 2) • (A.transpose * B + B.transpose * A)"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.fixedSignQuadNNLoss",
+      "type": "{p q N : ℕ} → Matrix (Fin N) (Fin N) ℝ → Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ → ℝ",
+      "value": "fun {p q N : ℕ} (M₀ : Matrix (Fin N) (Fin N) ℝ) (w : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ) =>\n  IndefiniteSymmetricRlct.gaussianQuadPopLoss (IndefiniteSymmetricRlct.indefSymMap w.1 w.2 - M₀)"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.frobeniusSq",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) => ∑ i : Fin m, ∑ j : Fin n, A i j ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.gaussianQuadPopLoss",
+      "type": "{N : ℕ} → Matrix (Fin N) (Fin N) ℝ → ℝ",
+      "value": "fun {N : ℕ} (Δ : Matrix (Fin N) (Fin N) ℝ) => 2 * IndefiniteSymmetricRlct.frobeniusSq Δ + Δ.trace ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.indefSymLoss",
+      "type": "{p q N : ℕ} → Matrix (Fin N) (Fin N) ℝ → Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ → ℝ",
+      "value": "fun {p q N : ℕ} (M₀ : Matrix (Fin N) (Fin N) ℝ) (w : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ) =>\n  IndefiniteSymmetricRlct.frobeniusSq (IndefiniteSymmetricRlct.indefSymMap w.1 w.2 - M₀)"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.indefSymMap",
+      "type": "{p q N : ℕ} → Matrix (Fin p) (Fin N) ℝ → Matrix (Fin q) (Fin N) ℝ → Matrix (Fin N) (Fin N) ℝ",
+      "value": "fun {p q N : ℕ} (U : Matrix (Fin p) (Fin N) ℝ) (V : Matrix (Fin q) (Fin N) ℝ) => U.transpose * U - V.transpose * V"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.indefSymMultBox",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (p q N rPlus rMinus : ℕ) =>\n  have p' := p - rPlus;\n  have q' := q - rMinus;\n  have N' := N - (rPlus + rMinus);\n  if p' = q' ∧ 1 ≤ q' ∧ q' ≤ N' then 2 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.indefSymMultLoc",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (p q N rPlus rMinus rankW : ℕ) =>\n  have r := rPlus + rMinus;\n  have p' := p - rPlus;\n  have q' := q - rMinus;\n  have N' := N - r;\n  if p' = q' ∧ 1 ≤ q' ∧ q' ≤ N' ∧ rankW < r + q' then 2 else 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "IndefiniteSymmetricRlct.indefSymRlct.eq_1",
+          "statement": "∀ (p q N rPlus rMinus : ℕ), IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus = ((↑(rPlus + rMinus) : ℝ) * (2 * (↑N : ℝ) - (↑(rPlus + rMinus) : ℝ) + 1) + ((↑(min (min (p - rPlus) (q - rMinus)) (N - (rPlus + rMinus))) : ℝ) * (2 * (↑(N - (rPlus + rMinus)) : ℝ) - (↑(min (min (p - rPlus) (q - rMinus)) (N - (rPlus + rMinus))) : ℝ) + 1) + ((↑(max (p - rPlus) (q - rMinus)) : ℝ) - (↑(min (min (p - rPlus) (q - rMinus)) (N - (rPlus + rMinus))) : ℝ)) * ((↑(N - (rPlus + rMinus)) : ℝ) - (↑(min (min (p - rPlus) (q - rMinus)) (N - (rPlus + rMinus))) : ℝ)))) / 4"
+        }
+      ],
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.indefSymRlct",
+      "type": "ℕ → ℕ → ℕ → ℕ → ℕ → ℝ",
+      "value": "fun (p q N rPlus rMinus : ℕ) =>\n  have r := rPlus + rMinus;\n  have p' := p - rPlus;\n  have q' := q - rMinus;\n  have N' := N - r;\n  have pBar := max p' q';\n  have qBar := min p' q';\n  have k := min qBar N';\n  (↑r * (2 * ↑N - ↑r + 1) + (↑k * (2 * ↑N' - ↑k + 1) + (↑pBar - ↑k) * (↑N' - ↑k))) / 4",
+      "value_typed": "fun (p q N rPlus rMinus : ℕ) =>\n  have r := rPlus + rMinus;\n  have p' := p - rPlus;\n  have q' := q - rMinus;\n  have N' := N - r;\n  have pBar := max p' q';\n  have qBar := min p' q';\n  have k := min qBar N';\n  ((↑r : ℝ) * (2 * (↑N : ℝ) - (↑r : ℝ) + 1) +\n      ((↑k : ℝ) * (2 * (↑N' : ℝ) - (↑k : ℝ) + 1) + ((↑pBar : ℝ) - (↑k : ℝ)) * ((↑N' : ℝ) - (↑k : ℝ)))) /\n    4"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.lowerRankDist",
+      "type": "{p q N : ℕ} → Matrix (Fin N) (Fin N) ℝ → Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ → ℝ",
+      "value": "fun {p q N : ℕ} (M₀ : Matrix (Fin N) (Fin N) ℝ) (W₀ : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ) =>\n  sInf\n    {d : ℝ |\n      ∃ (w : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ),\n        IndefiniteSymmetricRlct.indefSymMap w.1 w.2 = M₀ ∧\n          IndefiniteSymmetricRlct.stackedRank w < IndefiniteSymmetricRlct.stackedRank W₀ ∧\n            d = IndefiniteSymmetricRlct.paramDist w W₀}"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.matrixVolume",
+      "type": "(m n : ℕ) → MeasureTheory.Measure (Matrix (Fin m) (Fin n) ℝ)",
+      "value": "fun (m n : ℕ) => MeasureTheory.Measure.map (⇑Matrix.of) MeasureTheory.volume",
+      "value_typed": "fun (m n : ℕ) =>\n  MeasureTheory.Measure.map (⇑Matrix.of : (Fin m → Fin n → ℝ) → Matrix (Fin m) (Fin n) ℝ) MeasureTheory.volume"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.paramBox",
+      "type": "(p q N : ℕ) → ℝ → Set (Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ)",
+      "value": "fun (p q N : ℕ) (R : ℝ) =>\n  {w : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ |\n    (∀ (i : Fin p) (j : Fin N), |w.1 i j| ≤ R) ∧ ∀ (i : Fin q) (j : Fin N), |w.2 i j| ≤ R}"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.paramDist",
+      "type": "{p q N : ℕ} →\n  Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ → Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ → ℝ",
+      "value": "fun {p q N : ℕ} (w₁ w₂ : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ) =>\n  √(IndefiniteSymmetricRlct.frobeniusSq (w₁.1 - w₂.1) + IndefiniteSymmetricRlct.frobeniusSq (w₁.2 - w₂.2))"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.paramFrobBall",
+      "type": "{p q N : ℕ} →\n  Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ → ℝ → Set (Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ)",
+      "value": "fun {p q N : ℕ} (W₀ : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ) (ρ : ℝ) =>\n  {w : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ | IndefiniteSymmetricRlct.paramDist w W₀ ≤ ρ}"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.paramVolume",
+      "type": "(p q N : ℕ) → MeasureTheory.Measure (Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ)",
+      "value": "fun (p q N : ℕ) => (IndefiniteSymmetricRlct.matrixVolume p N).prod (IndefiniteSymmetricRlct.matrixVolume q N)"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.stackedMatrix",
+      "type": "{p q N : ℕ} → Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ → Matrix (Fin p ⊕ Fin q) (Fin N) ℝ",
+      "value": "fun {p q N : ℕ} (w : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ) => Sum.elim w.1 w.2"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.stackedRank",
+      "type": "{p q N : ℕ} → Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ → ℕ",
+      "value": "fun {p q N : ℕ} (w : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ) =>\n  (IndefiniteSymmetricRlct.stackedMatrix w).rank"
+    },
+    {
+      "kind": "def",
+      "name": "IndefiniteSymmetricRlct.stdInertiaMatrix",
+      "type": "(N : ℕ) → ℕ → ℕ → Matrix (Fin N) (Fin N) ℝ",
+      "value": "fun (N rPlus rMinus : ℕ) =>\n  Matrix.diagonal fun (i : Fin N) => if ↑i < rPlus then 1 else if ↑i < rPlus + rMinus then -1 else 0",
+      "value_typed": "fun (N rPlus rMinus : ℕ) =>\n  Matrix.diagonal fun (i : Fin N) => if (↑i : ℕ) < rPlus then 1 else if (↑i : ℕ) < rPlus + rMinus then -1 else 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "IndefiniteSymmetricRlct.HasVolumeScaling",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.HasVolumeScaling",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.HasVolumeScaling",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.bilinearMLP_exact_rlct",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.bilinearSymMap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.fixedSignQuadNN_exact_rlct",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.gaussianQuadPopLoss_eq_integral",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.indefSymMultBox",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.indefSymMultLoc",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.indefSymRlct",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.indefSymRlct",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.lowerRankDist",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.negative_neuron_strict_decrease",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_cube_rlct",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_global_compact_rlct",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_local_rlct_stratum",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_maximalRank_compact_rlct",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_zero_rank_classification",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.paramDist",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.psdGram_exact_rlct",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.real_gt_half_symDim_iff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.real_gt_half_symDim_iff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.target_signature_splitting_witnesses",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.zeroTarget_psd_base",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IndefiniteSymmetricRlct.bilinearMLP_exact_rlct",
+      "statement": "∀ {H N : ℕ}, 1 ≤ H → 1 ≤ N → (∀ (W₀ : Set (Matrix (Fin H) (Fin N) ℝ × Matrix (Fin H) (Fin N) ℝ)), IsCompact W₀ → (0, 0) ∈ interior W₀ → (H ≤ N → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume H H N) (IndefiniteSymmetricRlct.bilinearMLPLoss 0) W₀ (↑H * (2 * ↑N - ↑H + 1) / 4) 2) ∧ (N < H → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume H H N) (IndefiniteSymmetricRlct.bilinearMLPLoss 0) W₀ (↑N * (↑N + 1) / 4) 1)) ∧ (H ≤ N → ∀ (WStar : Matrix (Fin H) (Fin N) ℝ × Matrix (Fin H) (Fin N) ℝ), IndefiniteSymmetricRlct.bilinearSymMap WStar.1 WStar.2 = 0 → IndefiniteSymmetricRlct.stackedRank ((1 / 2) • (WStar.1 + WStar.2), (1 / 2) • (WStar.1 - WStar.2)) = H → ∃ (ρ₀ : ℝ), 0 < ρ₀ ∧ ∀ (ρ : ℝ), 0 < ρ → ρ < ρ₀ → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume H H N) (IndefiniteSymmetricRlct.bilinearMLPLoss 0) (IndefiniteSymmetricRlct.paramFrobBall WStar ρ) (↑H * (2 * ↑N - ↑H + 1) / 4) 1)",
+      "statement_sha256": "7fd70839a88542296ff03b52ac68cc6e6b5121d43288b25836856ffaf83995ff",
+      "statement_typed": "∀ {H N : ℕ}, 1 ≤ H → 1 ≤ N → (∀ (W₀ : Set (Matrix (Fin H) (Fin N) ℝ × Matrix (Fin H) (Fin N) ℝ)), IsCompact W₀ → (0, 0) ∈ interior W₀ → (H ≤ N → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume H H N) (IndefiniteSymmetricRlct.bilinearMLPLoss 0) W₀ ((↑H : ℝ) * (2 * (↑N : ℝ) - (↑H : ℝ) + 1) / 4) 2) ∧ (N < H → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume H H N) (IndefiniteSymmetricRlct.bilinearMLPLoss 0) W₀ ((↑N : ℝ) * ((↑N : ℝ) + 1) / 4) 1)) ∧ (H ≤ N → ∀ (WStar : Matrix (Fin H) (Fin N) ℝ × Matrix (Fin H) (Fin N) ℝ), IndefiniteSymmetricRlct.bilinearSymMap WStar.1 WStar.2 = 0 → IndefiniteSymmetricRlct.stackedRank ((1 / 2) • (WStar.1 + WStar.2), (1 / 2) • (WStar.1 - WStar.2)) = H → ∃ (ρ₀ : ℝ), 0 < ρ₀ ∧ ∀ (ρ : ℝ), 0 < ρ → ρ < ρ₀ → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume H H N) (IndefiniteSymmetricRlct.bilinearMLPLoss 0) (IndefiniteSymmetricRlct.paramFrobBall WStar ρ) ((↑H : ℝ) * (2 * (↑N : ℝ) - (↑H : ℝ) + 1) / 4) 1)"
+    },
+    {
+      "name": "IndefiniteSymmetricRlct.fixedSignQuadNN_exact_rlct",
+      "statement": "∀ {p q N rPlus rMinus : ℕ}, 1 ≤ p + q → 1 ≤ N → rPlus ≤ p → rMinus ≤ q → ∀ {M₀ : Matrix (Fin N) (Fin N) ℝ}, IndefiniteSymmetricRlct.HasRealInertiaSignature M₀ rPlus rMinus → (∀ (W₀ : Set (Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ)), IsCompact W₀ → ∀ WStar ∈ interior W₀, IndefiniteSymmetricRlct.indefSymMap WStar.1 WStar.2 = M₀ → IndefiniteSymmetricRlct.indefSymMultBox p q N rPlus rMinus = 1 ∨ IndefiniteSymmetricRlct.stackedRank WStar < rPlus + rMinus + (q - rMinus) → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.fixedSignQuadNNLoss M₀) W₀ (IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus) (IndefiniteSymmetricRlct.indefSymMultBox p q N rPlus rMinus)) ∧ ∀ (WStar : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ), IndefiniteSymmetricRlct.indefSymMap WStar.1 WStar.2 = M₀ → ∃ (ρ₀ : ℝ), 0 < ρ₀ ∧ ∀ (ρ : ℝ), 0 < ρ → ρ < ρ₀ → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.fixedSignQuadNNLoss M₀) (IndefiniteSymmetricRlct.paramFrobBall WStar ρ) (IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus) (IndefiniteSymmetricRlct.indefSymMultLoc p q N rPlus rMinus (IndefiniteSymmetricRlct.stackedRank WStar))",
+      "statement_sha256": "7ce841a004c4ee80489b07f9dc447e7b993b75be2a31f5af880b7a06d6fa9e76"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IndefiniteSymmetricRlct.gaussianQuadPopLoss_eq_integral",
+      "statement": "∀ {N : ℕ} {Δ : Matrix (Fin N) (Fin N) ℝ}, Δ.transpose = Δ → (∫ (x : Fin N → ℝ), (x ⬝ᵥ Δ.mulVec x) ^ 2 ∂MeasureTheory.Measure.pi fun (x : Fin N) => ProbabilityTheory.gaussianReal 0 1) = IndefiniteSymmetricRlct.gaussianQuadPopLoss Δ ∧ 2 * IndefiniteSymmetricRlct.frobeniusSq Δ ≤ IndefiniteSymmetricRlct.gaussianQuadPopLoss Δ ∧ IndefiniteSymmetricRlct.gaussianQuadPopLoss Δ ≤ (2 + ↑N) * IndefiniteSymmetricRlct.frobeniusSq Δ",
+      "statement_sha256": "8a7cebf70224d31baae4e3f45145afa986cd1f0566fe22b1611ed323645d319b",
+      "statement_typed": "∀ {N : ℕ} {Δ : Matrix (Fin N) (Fin N) ℝ}, Δ.transpose = Δ → (∫ (x : Fin N → ℝ), (x ⬝ᵥ Δ.mulVec x) ^ 2 ∂MeasureTheory.Measure.pi fun (x : Fin N) => ProbabilityTheory.gaussianReal 0 1) = IndefiniteSymmetricRlct.gaussianQuadPopLoss Δ ∧ 2 * IndefiniteSymmetricRlct.frobeniusSq Δ ≤ IndefiniteSymmetricRlct.gaussianQuadPopLoss Δ ∧ IndefiniteSymmetricRlct.gaussianQuadPopLoss Δ ≤ (2 + (↑N : ℝ)) * IndefiniteSymmetricRlct.frobeniusSq Δ"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IndefiniteSymmetricRlct.negative_neuron_strict_decrease",
+      "statement": "(∀ (p q N : ℕ), N + 2 ≤ p → q < N → IndefiniteSymmetricRlct.indefSymRlct p (q + 1) N 0 0 - IndefiniteSymmetricRlct.indefSymRlct p q N 0 0 = (↑N + 1 - ↑p) / 4 ∧ IndefiniteSymmetricRlct.indefSymRlct p (q + 1) N 0 0 < IndefiniteSymmetricRlct.indefSymRlct p q N 0 0) ∧ ∀ (N : ℕ), 1 ≤ N → IndefiniteSymmetricRlct.indefSymRlct (N + 1) 0 N 0 0 < IndefiniteSymmetricRlct.indefSymRlct (N + 2) 0 N 0 0 ∧ IndefiniteSymmetricRlct.indefSymRlct (N + 2) 1 N 0 0 < IndefiniteSymmetricRlct.indefSymRlct (N + 2) 0 N 0 0",
+      "statement_sha256": "d79a24f067b6459a7820556124c9915458b0e07c717dbf99837a5e9d5d9247d7",
+      "statement_typed": "(∀ (p q N : ℕ), N + 2 ≤ p → q < N → IndefiniteSymmetricRlct.indefSymRlct p (q + 1) N 0 0 - IndefiniteSymmetricRlct.indefSymRlct p q N 0 0 = ((↑N : ℝ) + 1 - (↑p : ℝ)) / 4 ∧ IndefiniteSymmetricRlct.indefSymRlct p (q + 1) N 0 0 < IndefiniteSymmetricRlct.indefSymRlct p q N 0 0) ∧ ∀ (N : ℕ), 1 ≤ N → IndefiniteSymmetricRlct.indefSymRlct (N + 1) 0 N 0 0 < IndefiniteSymmetricRlct.indefSymRlct (N + 2) 0 N 0 0 ∧ IndefiniteSymmetricRlct.indefSymRlct (N + 2) 1 N 0 0 < IndefiniteSymmetricRlct.indefSymRlct (N + 2) 0 N 0 0"
+    },
+    {
+      "name": "IndefiniteSymmetricRlct.nonzeroTarget_cube_rlct",
+      "statement": "∀ {p q N rPlus rMinus : ℕ}, 1 ≤ p + q → 1 ≤ N → rPlus ≤ p → rMinus ≤ q → ∀ {M₀ : Matrix (Fin N) (Fin N) ℝ}, IndefiniteSymmetricRlct.HasRealInertiaSignature M₀ rPlus rMinus → ∀ (hM : M₀.IsHermitian) {R : ℝ}, 0 < R → (∀ (i : Fin N), √|hM.eigenvalues i| < R) → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.indefSymLoss M₀) (IndefiniteSymmetricRlct.paramBox p q N R) (IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus) (IndefiniteSymmetricRlct.indefSymMultBox p q N rPlus rMinus)",
+      "statement_sha256": "60c2124160cb0ef71596dcb61f0f68ec712ef93d7009ea55c87ee722a1ba2660"
+    },
+    {
+      "name": "IndefiniteSymmetricRlct.nonzeroTarget_global_compact_rlct",
+      "statement": "∀ {p q N rPlus rMinus : ℕ}, 1 ≤ p + q → 1 ≤ N → rPlus ≤ p → rMinus ≤ q → ∀ {M₀ : Matrix (Fin N) (Fin N) ℝ}, IndefiniteSymmetricRlct.HasRealInertiaSignature M₀ rPlus rMinus → ∀ {W₀ : Set (Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ)}, IsCompact W₀ → ∀ {WStar : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ}, WStar ∈ interior W₀ → IndefiniteSymmetricRlct.indefSymMap WStar.1 WStar.2 = M₀ → IndefiniteSymmetricRlct.indefSymMultBox p q N rPlus rMinus = 1 ∨ IndefiniteSymmetricRlct.stackedRank WStar < rPlus + rMinus + (q - rMinus) → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.indefSymLoss M₀) W₀ (IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus) (IndefiniteSymmetricRlct.indefSymMultBox p q N rPlus rMinus)",
+      "statement_sha256": "8aaee8bb06cd09a3e7b9fb097b8439b77039e46d90ddcf314f8d99909a41a9c1"
+    },
+    {
+      "name": "IndefiniteSymmetricRlct.nonzeroTarget_local_rlct_stratum",
+      "statement": "∀ {p q N rPlus rMinus : ℕ}, 1 ≤ p + q → 1 ≤ N → rPlus ≤ p → rMinus ≤ q → ∀ {M₀ : Matrix (Fin N) (Fin N) ℝ}, IndefiniteSymmetricRlct.HasRealInertiaSignature M₀ rPlus rMinus → ∀ {W₀ : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ}, IndefiniteSymmetricRlct.indefSymMap W₀.1 W₀.2 = M₀ → (IndefiniteSymmetricRlct.indefSymMultBox p q N rPlus rMinus = 1 ∨ IndefiniteSymmetricRlct.stackedRank W₀ < rPlus + rMinus + (q - rMinus) → ∀ (ρ : ℝ), 0 < ρ → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.indefSymLoss M₀) (IndefiniteSymmetricRlct.paramFrobBall W₀ ρ) (IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus) (IndefiniteSymmetricRlct.indefSymMultLoc p q N rPlus rMinus (IndefiniteSymmetricRlct.stackedRank W₀))) ∧ (IndefiniteSymmetricRlct.indefSymMultBox p q N rPlus rMinus = 2 ∧ IndefiniteSymmetricRlct.stackedRank W₀ = rPlus + rMinus + (q - rMinus) → 0 < IndefiniteSymmetricRlct.lowerRankDist M₀ W₀ ∧ (∀ (ρ : ℝ), 0 < ρ → ρ < IndefiniteSymmetricRlct.lowerRankDist M₀ W₀ → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.indefSymLoss M₀) (IndefiniteSymmetricRlct.paramFrobBall W₀ ρ) (IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus) 1) ∧ ∀ (ρ : ℝ), IndefiniteSymmetricRlct.lowerRankDist M₀ W₀ < ρ → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.indefSymLoss M₀) (IndefiniteSymmetricRlct.paramFrobBall W₀ ρ) (IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus) 2)",
+      "statement_sha256": "71234c643940d307ee1687f9a580cfe4a4502b49d76f5fcf3dcc774271b608e6"
+    },
+    {
+      "name": "IndefiniteSymmetricRlct.nonzeroTarget_maximalRank_compact_rlct",
+      "statement": "∀ {p q N rPlus rMinus : ℕ}, 1 ≤ p + q → 1 ≤ N → rPlus ≤ p → rMinus ≤ q → ∀ {M₀ : Matrix (Fin N) (Fin N) ℝ}, IndefiniteSymmetricRlct.HasRealInertiaSignature M₀ rPlus rMinus → IndefiniteSymmetricRlct.indefSymMultBox p q N rPlus rMinus = 2 → ∀ {W₀ : Set (Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ)}, IsCompact W₀ → ∀ {WStar : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ}, WStar ∈ interior W₀ → IndefiniteSymmetricRlct.indefSymMap WStar.1 WStar.2 = M₀ → (∀ W ∈ W₀, IndefiniteSymmetricRlct.indefSymMap W.1 W.2 = M₀ → IndefiniteSymmetricRlct.stackedRank W = rPlus + rMinus + (q - rMinus)) → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.indefSymLoss M₀) W₀ (IndefiniteSymmetricRlct.indefSymRlct p q N rPlus rMinus) 1",
+      "statement_sha256": "285d4df8c1b433a2bdc70784b87e0f6bdfa60841398465d91e3813125f28458b"
+    },
+    {
+      "name": "IndefiniteSymmetricRlct.nonzeroTarget_zero_rank_classification",
+      "statement": "∀ {p q N rPlus rMinus : ℕ}, 1 ≤ p + q → 1 ≤ N → rPlus ≤ p → rMinus ≤ q → ∀ {M₀ : Matrix (Fin N) (Fin N) ℝ}, IndefiniteSymmetricRlct.HasRealInertiaSignature M₀ rPlus rMinus → (∀ (W : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ), IndefiniteSymmetricRlct.indefSymMap W.1 W.2 = M₀ → rPlus + rMinus ≤ IndefiniteSymmetricRlct.stackedRank W ∧ IndefiniteSymmetricRlct.stackedRank W ≤ rPlus + rMinus + min (min (p - rPlus) (q - rMinus)) (N - (rPlus + rMinus))) ∧ ∀ s ≤ min (min (p - rPlus) (q - rMinus)) (N - (rPlus + rMinus)), ∃ (W : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ), IndefiniteSymmetricRlct.indefSymMap W.1 W.2 = M₀ ∧ IndefiniteSymmetricRlct.stackedRank W = rPlus + rMinus + s",
+      "statement_sha256": "5336ff2b5dd807d9404bb6f7ff917abe098530925a3c0a899fcb9981958e8c65"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IndefiniteSymmetricRlct.psdGram_exact_rlct",
+      "statement": "∀ {p N rPlus : ℕ}, 1 ≤ p → 1 ≤ N → rPlus ≤ p → ∀ {M₀ : Matrix (Fin N) (Fin N) ℝ}, IndefiniteSymmetricRlct.HasRealInertiaSignature M₀ rPlus 0 → ∀ {W₀ : Set (Matrix (Fin p) (Fin N) ℝ)}, IsCompact W₀ → ∀ {UStar : Matrix (Fin p) (Fin N) ℝ}, UStar ∈ interior W₀ → UStar.transpose * UStar = M₀ → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.matrixVolume p N) (fun (U : Matrix (Fin p) (Fin N) ℝ) => IndefiniteSymmetricRlct.frobeniusSq (U.transpose * U - M₀)) W₀ ((↑rPlus * (2 * ↑N - ↑rPlus + 1) + (↑p - ↑rPlus) * (↑N - ↑rPlus)) / 4) 1",
+      "statement_sha256": "e13d56bce04c3630396083040f79b281c9e5da7897e7be8229a660d2f2a22998",
+      "statement_typed": "∀ {p N rPlus : ℕ}, 1 ≤ p → 1 ≤ N → rPlus ≤ p → ∀ {M₀ : Matrix (Fin N) (Fin N) ℝ}, IndefiniteSymmetricRlct.HasRealInertiaSignature M₀ rPlus 0 → ∀ {W₀ : Set (Matrix (Fin p) (Fin N) ℝ)}, IsCompact W₀ → ∀ {UStar : Matrix (Fin p) (Fin N) ℝ}, UStar ∈ interior W₀ → UStar.transpose * UStar = M₀ → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.matrixVolume p N) (fun (U : Matrix (Fin p) (Fin N) ℝ) => IndefiniteSymmetricRlct.frobeniusSq (U.transpose * U - M₀)) W₀ (((↑rPlus : ℝ) * (2 * (↑N : ℝ) - (↑rPlus : ℝ) + 1) + ((↑p : ℝ) - (↑rPlus : ℝ)) * ((↑N : ℝ) - (↑rPlus : ℝ))) / 4) 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IndefiniteSymmetricRlct.real_gt_half_symDim_iff",
+      "statement": "(∀ (p q N : ℕ), 4 * IndefiniteSymmetricRlct.indefSymRlct p q N 0 0 - ↑N * (↑N + 1) = if min p q ≤ N then (↑N - min ↑p ↑q) * (max ↑p ↑q - ↑N - 1) else 0) ∧ (∀ (p q N : ℕ), ↑N * (↑N + 1) / 4 < IndefiniteSymmetricRlct.indefSymRlct p q N 0 0 ↔ min p q < N ∧ N + 2 ≤ max p q) ∧ (∀ (N H_tot : ℕ), 1 ≤ N → 2 * N ≤ H_tot → IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0 = ↑N * (↑N + 1) / 4 ∧ IndefiniteSymmetricRlct.indefSymRlct H_tot 0 N 0 0 / IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0 = ↑H_tot / (↑N + 1) ∧ (2 ≤ N → IndefiniteSymmetricRlct.indefSymRlct (H_tot - 1) 1 N 0 0 / IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0 = (↑H_tot * (↑N - 1) + 2) / (↑N * (↑N + 1)))) ∧ ∀ (N : ℕ), 1 ≤ N → ∀ (B : ℝ), ∃ (H_tot : ℕ), 2 * N ≤ H_tot ∧ B < IndefiniteSymmetricRlct.indefSymRlct H_tot 0 N 0 0 / IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0 ∧ (2 ≤ N → B < IndefiniteSymmetricRlct.indefSymRlct (H_tot - 1) 1 N 0 0 / IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0)",
+      "statement_sha256": "7eb7185ac8f3ffe7679a63f4977ac6da8211afb35f8c5cf5a9ab258f8d78e562",
+      "statement_typed": "(∀ (p q N : ℕ), 4 * IndefiniteSymmetricRlct.indefSymRlct p q N 0 0 - (↑N : ℝ) * ((↑N : ℝ) + 1) = if min p q ≤ N then ((↑N : ℝ) - min (↑p : ℝ) (↑q : ℝ)) * (max (↑p : ℝ) (↑q : ℝ) - (↑N : ℝ) - 1) else 0) ∧ (∀ (p q N : ℕ), (↑N : ℝ) * ((↑N : ℝ) + 1) / 4 < IndefiniteSymmetricRlct.indefSymRlct p q N 0 0 ↔ min p q < N ∧ N + 2 ≤ max p q) ∧ (∀ (N H_tot : ℕ), 1 ≤ N → 2 * N ≤ H_tot → IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0 = (↑N : ℝ) * ((↑N : ℝ) + 1) / 4 ∧ IndefiniteSymmetricRlct.indefSymRlct H_tot 0 N 0 0 / IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0 = (↑H_tot : ℝ) / ((↑N : ℝ) + 1) ∧ (2 ≤ N → IndefiniteSymmetricRlct.indefSymRlct (H_tot - 1) 1 N 0 0 / IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0 = ((↑H_tot : ℝ) * ((↑N : ℝ) - 1) + 2) / ((↑N : ℝ) * ((↑N : ℝ) + 1)))) ∧ ∀ (N : ℕ), 1 ≤ N → ∀ (B : ℝ), ∃ (H_tot : ℕ), 2 * N ≤ H_tot ∧ B < IndefiniteSymmetricRlct.indefSymRlct H_tot 0 N 0 0 / IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0 ∧ (2 ≤ N → B < IndefiniteSymmetricRlct.indefSymRlct (H_tot - 1) 1 N 0 0 / IndefiniteSymmetricRlct.indefSymRlct (H_tot - N) N N 0 0)"
+    },
+    {
+      "name": "IndefiniteSymmetricRlct.target_signature_splitting_witnesses",
+      "statement": "(IndefiniteSymmetricRlct.indefSymRlct 2 2 3 1 1 = 3 ∧ IndefiniteSymmetricRlct.indefSymMultBox 2 2 3 1 1 = 2 ∧ IndefiniteSymmetricRlct.indefSymRlct 2 2 3 2 0 = 3 ∧ IndefiniteSymmetricRlct.indefSymMultBox 2 2 3 2 0 = 1 ∧ IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume 2 2 3) (IndefiniteSymmetricRlct.indefSymLoss (IndefiniteSymmetricRlct.stdInertiaMatrix 3 1 1)) (IndefiniteSymmetricRlct.paramBox 2 2 3 2) 3 2 ∧ IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume 2 2 3) (IndefiniteSymmetricRlct.indefSymLoss (IndefiniteSymmetricRlct.stdInertiaMatrix 3 2 0)) (IndefiniteSymmetricRlct.paramBox 2 2 3 2) 3 1) ∧ (IndefiniteSymmetricRlct.indefSymRlct 3 3 4 2 1 = 5 ∧ IndefiniteSymmetricRlct.indefSymMultBox 3 3 4 2 1 = 1 ∧ IndefiniteSymmetricRlct.indefSymRlct 3 3 4 3 0 = 21 / 4 ∧ IndefiniteSymmetricRlct.indefSymMultBox 3 3 4 3 0 = 1 ∧ IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume 3 3 4) (IndefiniteSymmetricRlct.indefSymLoss (IndefiniteSymmetricRlct.stdInertiaMatrix 4 2 1)) (IndefiniteSymmetricRlct.paramBox 3 3 4 2) 5 1 ∧ IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume 3 3 4) (IndefiniteSymmetricRlct.indefSymLoss (IndefiniteSymmetricRlct.stdInertiaMatrix 4 3 0)) (IndefiniteSymmetricRlct.paramBox 3 3 4 2) (21 / 4) 1) ∧ IndefiniteSymmetricRlct.indefSymRlct 3 1 2 1 0 = 3 / 2 ∧ IndefiniteSymmetricRlct.indefSymMultBox 3 1 2 1 0 = 1 ∧ IndefiniteSymmetricRlct.indefSymRlct 3 1 2 0 1 = 7 / 4 ∧ IndefiniteSymmetricRlct.indefSymMultBox 3 1 2 0 1 = 1 ∧ IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume 3 1 2) (IndefiniteSymmetricRlct.indefSymLoss (IndefiniteSymmetricRlct.stdInertiaMatrix 2 1 0)) (IndefiniteSymmetricRlct.paramBox 3 1 2 2) (3 / 2) 1 ∧ IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume 3 1 2) (IndefiniteSymmetricRlct.indefSymLoss (IndefiniteSymmetricRlct.stdInertiaMatrix 2 0 1)) (IndefiniteSymmetricRlct.paramBox 3 1 2 2) (7 / 4) 1",
+      "statement_sha256": "623eb123aa413ff09b43a907a6ceb5dda5dd9b326707610d26ba7892bdc1b816"
+    },
+    {
+      "name": "IndefiniteSymmetricRlct.zeroTarget_global_rlct",
+      "statement": "∀ {p q N : ℕ}, 1 ≤ p + q → 1 ≤ N → ∀ {R : ℝ}, 0 < R → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p q N) (IndefiniteSymmetricRlct.indefSymLoss 0) (IndefiniteSymmetricRlct.paramBox p q N R) (IndefiniteSymmetricRlct.indefSymRlct p q N 0 0) (IndefiniteSymmetricRlct.indefSymMultBox p q N 0 0)",
+      "statement_sha256": "b91d38001127163f52d0a9ec9597a969127858339db7bf0ac08f0128be0977a0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "IndefiniteSymmetricRlct.zeroTarget_psd_base",
+      "statement": "∀ {p N : ℕ}, 1 ≤ p → 1 ≤ N → ∀ {R : ℝ}, 0 < R → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p 0 N) (IndefiniteSymmetricRlct.indefSymLoss 0) (IndefiniteSymmetricRlct.paramBox p 0 N R) (↑p * ↑N / 4) 1",
+      "statement_sha256": "4872890c2d8fd6ad84cd9e049dda024a049fcb761e0852b5d95c6dfedbc05c4a",
+      "statement_typed": "∀ {p N : ℕ}, 1 ≤ p → 1 ≤ N → ∀ {R : ℝ}, 0 < R → IndefiniteSymmetricRlct.HasVolumeScaling (IndefiniteSymmetricRlct.paramVolume p 0 N) (IndefiniteSymmetricRlct.indefSymLoss 0) (IndefiniteSymmetricRlct.paramBox p 0 N R) ((↑p : ℝ) * (↑N : ℝ) / 4) 1"
+    }
+  ]
+}

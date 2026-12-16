@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "IndefiniteSymmetricRlct.zeroTarget_psd_base",
+    "IndefiniteSymmetricRlct.zeroTarget_global_rlct",
+    "IndefiniteSymmetricRlct.nonzeroTarget_zero_rank_classification",
+    "IndefiniteSymmetricRlct.nonzeroTarget_local_rlct_stratum",
+    "IndefiniteSymmetricRlct.nonzeroTarget_global_compact_rlct",
+    "IndefiniteSymmetricRlct.nonzeroTarget_cube_rlct",
+    "IndefiniteSymmetricRlct.nonzeroTarget_maximalRank_compact_rlct",
+    "IndefiniteSymmetricRlct.gaussianQuadPopLoss_eq_integral",
+    "IndefiniteSymmetricRlct.psdGram_exact_rlct",
+    "IndefiniteSymmetricRlct.bilinearMLP_exact_rlct",
+    "IndefiniteSymmetricRlct.fixedSignQuadNN_exact_rlct",
+    "IndefiniteSymmetricRlct.real_gt_half_symDim_iff",
+    "IndefiniteSymmetricRlct.negative_neuron_strict_decrease",
+    "IndefiniteSymmetricRlct.target_signature_splitting_witnesses"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

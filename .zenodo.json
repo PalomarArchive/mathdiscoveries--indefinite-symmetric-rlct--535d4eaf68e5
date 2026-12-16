@@ -1,0 +1,106 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact RLCT, Rank-Stratum Multiplicity, and Signature Transitions in Indefinite Symmetric Matrix Factorization",
+  "description": "For real matrices U (p by N), V (q by N) with p+q >= 1, N >= 1, and a real symmetric target M_0 of inertia signature (r_+, r_-) (r_+ <= p, r_- <= q, r = r_+ + r_- <= N), the squared Frobenius loss ||U^T U - V^T V - M_0||_F^2 has exact real log canonical threshold lambda = [r(2N - r + 1) + k(2N' - k + 1) + (pBar - k)(N' - k)]/4, where p' = p - r_+, q' = q - r_-, N' = N - r, pBar = max(p', q'), and k = min(p', q', N'). Every zero has stacked rank in {r, ..., r+k}, with constant local exponent lambda and local multiplicity 2 if and only if p' = q' in [1, N'] and rank < r+q', dropping to 1 on the maximal-rank stratum. Corollaries establish compact-domain scaling, pure PSD Gram factorization (recovering Treisman 2026, Proposition 5.1, and Drton, McCormack, and Windisch 2026, Theorem 4.1, minus scalar noise 1/2), bias-free fixed-unit-readout zero-target scalar-output two-matrix bilinear models and fixed-unit-sign quadratic networks under standard Gaussian squared L^2 loss, the exact real-vs-half-SymDim equality wall and unbounded ratios at M_0 = 0, strict RLCT decrease (N+1-p)/4 < 0 when adding a negative row at M_0 = 0 for p >= N+2 and q < N, and target-signature splitting. Companion page: https://mathdiscoveries.org/results/indefinite-symmetric-rlct",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "real log canonical threshold",
+    "singular learning theory",
+    "indefinite symmetric matrix factorization",
+    "bilinear MLP",
+    "quadratic neural network"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/indefinite-symmetric-rlct",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.21638",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.23513",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2511.15419",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.neunet.2005.03.014",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.neunet.2024.106132",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2501.12747",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/1273496.1273577",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1612.08083",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2002.05202",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2410.08417",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/0707.2308",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.17004",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/CBO9780511800474",
+      "relation": "references",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2601.01238",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.20183",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Generated and checked by AI systems directed by the author. Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations) in pure-kernel Lean 4 (zero sorry outside Challenge.lean, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+}

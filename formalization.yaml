@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact RLCT, Rank-Stratum Multiplicity, and Signature Transitions in Indefinite Symmetric Matrix Factorization"
+  description: "We determine two-sided sublevel-volume scaling of \\|U^TU-V^TV-M_0\\|_F^2 on real px N,qx N matrices U,V (p+q>=1,N>=1) and symmetric M_0 of real inertia (r_+,r_-) (r_+<= p,r_-<= q,r=r_++r_-<= N). With p'=p-r_+,q'=q-r_-,N'=N-r,k=min(p',q',N'), the real log canonical threshold \\lambda=[r(2N-r+1)+k(2N'-k+1)+(max(p',q')-k)(N'-k)]/4 has multiplicity m=2 if p'=q' in [1,N'], else 1. Every zero W of U^TU-V^TV=M_0 has stacked rank r+s (0<= s<= k), all attained. Frobenius balls about W attain (\\lambda,m) unless m=2 and s=q', with multiplicity 1 strictly below and 2 above the positive distance to lower-rank zeros. A compact set with an interior zero attains (\\lambda,m) if m=1 or that zero has rank <r+q', and (\\lambda,1) if m=2 and every zero (boundary included) has rank r+q'. Corollaries recover Treisman's PSD Gram law (Drton et al.'s undercomplete PPCA minus scalar noise). Under standard-Gaussian squared L^2 loss, they solve bias-free fixed-unit-readout scalar-output two-matrix bilinear models (zero target) and bias-free homogeneous fixed-unit-sign quadratic networks (feasible targets). Strict excess above N(N+1)/4, negative-row drops, and signature splits follow. Companion archive page: https://mathdiscoveries.org/results/indefinite-symmetric-rlct"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.AG", "math.ST", "cs.LG"]
+  msc2020: ["14B05", "62F12", "68T07"]
+
+sources:
+  - title: "Exact RLCT, Rank-Stratum Multiplicity, and Signature Transitions in Indefinite Symmetric Matrix Factorization"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/indefinite-symmetric-rlct"
+    type: paper
+    location: "https://mathdiscoveries.org/results/indefinite-symmetric-rlct"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion write-up and archive. Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations in Solution.lean and the audited library use zero sorry, zero native_decide, and standard axioms only, checked locally with the Lean 4 comparator tool against Challenge.lean). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Arcs, varieties of complexes, and the learning coefficient of reduced-rank regression"
+    authors:
+      - "Zachary Treisman"
+    id: "https://arxiv.org/abs/2612.21638"
+    type: paper
+    location: "https://arxiv.org/abs/2612.21638"
+    relationship: background
+    note: "arXiv:2612.21638 (December 2026); open-access arXiv PDF read directly (Theorems A and A', pp. 2-3; Proposition 5.1, pp. 17-18). Theorems A and A' prove pointwise local RLCTs and rank-dependent multiplicity drops 2 -> 1 at constant lambda for rectangular reduced-rank regression (at H = 1, M = N and zero target, setting x = u - v, y = u + v gives (1/2)||xy^T||_F^2 <= K_{1,1,0} <= ||xy^T||_F^2 with the same zero set). Proposition 5.1 proves the exact local RLCT and multiplicity 1 for pure PSD symmetric Gram factorization ||WW^T - C||_F^2 across all feasible ranks and widths (including overcomplete p >= N), matching our Corollary 13; general indefinite signatures (p, q >= 1) are not treated."
+  - title: "Asymptotics for Model Selection in Probabilistic Principal Component Analysis"
+    authors:
+      - "Mathias Drton"
+      - "Andrew McCormack"
+      - "Daniel Windisch"
+    id: "https://arxiv.org/abs/2608.23513"
+    type: paper
+    location: "https://arxiv.org/abs/2608.23513"
+    relationship: background
+    note: "arXiv:2608.23513 (August 2026); open-access arXiv PDF read directly (Theorem 4.1, p. 6). Theorem 4.1 establishes the exact RLCT (pk + r(p-k+1) + 2)/4 and multiplicity m = 1 for the pure PSD (q = 0, p < N) probabilistic PCA slice with isotropic noise."
+  - title: "Singular Learning Theory for Factor Analysis"
+    authors:
+      - "Mathias Drton"
+      - "Elizabeth Gross"
+      - "Dimitra Kosta"
+      - "Anton Leykin"
+      - "Andrew McCormack"
+      - "Seth Sullivant"
+      - "Daniel Windisch"
+    id: "https://arxiv.org/abs/2511.15419"
+    type: paper
+    location: "https://arxiv.org/abs/2511.15419"
+    relationship: background
+    note: "arXiv:2511.15419 (November 2025; rev. June 2026); open-access arXiv v2 PDF read directly (Theorems 1.1 and 4.8, Lemma 3.4(2), Proposition 5.1). Studies learning coefficients for pure PSD factor analysis with free diagonal noise at generic r-factor targets (Theorems 1.1 and 4.8 state [p(k+2) + r(p-k+1)]/4 and m = 1). At p = 2, k = r = 1 that general formula as printed gives 2, whereas the saturated-case Lemma 3.4(2) and Proposition 5.1 give 3/2; this discrepancy belongs to the cited preprint and plays no role in this paper's proofs. Treats a distinct free-diagonal noise model rather than noiseless indefinite U^T U - V^T V."
+  - title: "Stochastic complexities of reduced rank regression in Bayesian estimation"
+    authors:
+      - "Miki Aoyagi"
+      - "Sumio Watanabe"
+    id: "https://doi.org/10.1016/j.neunet.2005.03.014"
+    type: paper
+    location: "https://doi.org/10.1016/j.neunet.2005.03.014"
+    relationship: background
+    note: "Neural Networks 18(7) (2005), 924-933; bibliographic record and secondary summary read, paywalled journal PDF unread. Foundational exact RLCT calculation for asymmetric rectangular reduced-rank regression A^T B - M_0."
+  - title: "Consideration on the learning efficiency of multiple-layered neural networks with linear units"
+    authors:
+      - "Miki Aoyagi"
+    id: "https://doi.org/10.1016/j.neunet.2024.106132"
+    type: paper
+    location: "https://doi.org/10.1016/j.neunet.2024.106132"
+    relationship: background
+    note: "Neural Networks 172 (2024), 106132 (Zbl 1534.68195); Crossref, zbMATH, and secondary attribution in Aoyagi 2025 Section 4 read, paywalled journal PDF unread. Primary source for exact RLCTs of bias-free deep linear neural networks, bounded by half the ambient matrix output dimension."
+  - title: "Singular leaning coefficients and efficiency in learning theory"
+    authors:
+      - "Miki Aoyagi"
+    id: "https://arxiv.org/abs/2501.12747"
+    type: paper
+    location: "https://arxiv.org/abs/2501.12747"
+    relationship: background
+    note: "arXiv:2501.12747 (2025); open-access arXiv PDF read directly (Sections 1-4, Theorem 4, pp. 1-7). Extends Aoyagi (2024) with affine output-bias thresholds (Theorem 4 adds H^(1)/2) and studies ReLU layers; treats asymmetric products rather than indefinite symmetric Gram factorizations."
+  - title: "A Basin-Selection Perspective on Grokking via Singular Learning Theory"
+    authors:
+      - "Ben Cullen"
+      - "Sergio Estan-Ruiz"
+      - "Riya Danait"
+      - "Jiayi Li"
+    id: "https://arxiv.org/abs/2603.01192"
+    type: paper
+    location: "https://arxiv.org/abs/2603.01192"
+    relationship: background
+    note: "arXiv:2603.01192 (March 2026; rev. May 2026); open-access arXiv v3 PDF read directly (Section 4, Theorem 4.1, Corollary 4.2, Remark 4.3; Appendix G, Theorems G.1, G.2, G.9 and Corollaries G.10-G.12). Derives generic smooth secant-variety local learning coefficients for quadratic networks with trainable output weights and single-output biased models (matching the homogeneous symmetric tangent dimension r(2N-r+1)/4 at full-rank smooth points with no excess width), without treating singular cancellation strata, balanced-signature multiplicities, or the radius dichotomy."
+  - title: "Three new graphical models for statistical language modelling"
+    authors:
+      - "Andriy Mnih"
+      - "Geoffrey Hinton"
+    id: "https://doi.org/10.1145/1273496.1273577"
+    type: paper
+    location: "https://doi.org/10.1145/1273496.1273577"
+    relationship: background
+    note: "Proceedings of the 24th International Conference on Machine Learning (ICML 2007), 641-648; Crossref record and secondary attributions in Dauphin et al. (2017, Section 5.3) and Shazeer (2020, Section 2) verified, full PDF unread. Early bilinear/multiplicative gating units in neural language modeling; does not compute RLCTs."
+  - title: "Language Modeling with Gated Convolutional Networks"
+    authors:
+      - "Yann N. Dauphin"
+      - "Angela Fan"
+      - "Michael Auli"
+      - "David Grangier"
+    id: "https://arxiv.org/abs/1612.08083"
+    type: paper
+    location: "https://arxiv.org/abs/1612.08083"
+    relationship: background
+    note: "arXiv:1612.08083 (2016; ICML 2017); open-access arXiv PDF read directly (Section 5.3, p. 7). Formulates bilinear layers (X * W + b) odot (X * V + c) as a product of two affine branches (citing Mnih and Hinton 2007); architectural antecedent prior to Shazeer (2020) and Pearce et al. (2024); does not compute RLCTs."
+  - title: "GLU Variants Improve Transformer"
+    authors:
+      - "Noam Shazeer"
+    id: "https://arxiv.org/abs/2002.05202"
+    type: paper
+    location: "https://arxiv.org/abs/2002.05202"
+    relationship: background
+    note: "arXiv:2002.05202 (February 2020); open-access arXiv PDF read directly (Sections 1-2, eq. (6), pp. 1-2). Formulates bias-free projected bilinear feed-forward sublayers (xW odot xV)W_2, citing Dauphin et al. (2016/2017) and Mnih and Hinton (2007)."
+  - title: "Bilinear MLPs enable weight-based mechanistic interpretability"
+    authors:
+      - "Michael T. Pearce"
+      - "Thomas Dooms"
+      - "Alice Rigg"
+      - "Jose M. Oramas"
+      - "Lee Sharkey"
+    id: "https://arxiv.org/abs/2410.08417"
+    type: paper
+    location: "https://arxiv.org/abs/2410.08417"
+    relationship: background
+    note: "arXiv:2410.08417 (2024; rev. June 2025; ICLR 2025); open-access arXiv v2 HTML read directly (Sections 1-2). Analyzes weight-based mechanistic interpretability of bilinear MLP layers via their symmetric quadratic interaction matrices, motivating Corollary 14 (which specializes to fixed unit readout, no biases, and zero target)."
+  - title: "On real log canonical thresholds"
+    authors:
+      - "Morihiko Saito"
+    id: "https://arxiv.org/abs/0707.2308"
+    type: paper
+    location: "https://arxiv.org/abs/0707.2308"
+    relationship: background
+    note: "arXiv:0707.2308 (2007); open-access arXiv v3 PDF read directly (Introduction with Theorems 1-2; Section 3, Definition 3.1, Proposition 3.3, Examples 3.4-3.5). Theorem 1 shows real log canonical thresholds can exceed the threshold of the complexification and can exceed 1 in the exceptional type; Proposition 3.3 gives rlct = n/d at an isolated zero of simple type, covering the exponent pN/4 of Proposition 4 (n = pN, d = 4)."
+  - title: "Real log canonical thresholds and real log canonical thresholds with signs"
+    authors:
+      - "Théo Jaudon"
+    id: "https://arxiv.org/abs/2611.17004"
+    type: paper
+    location: "https://arxiv.org/abs/2611.17004"
+    relationship: background
+    note: "arXiv:2611.17004 (November 2026); open-access arXiv v2 PDF read directly (Introduction with Theorems 0.1-0.3; Section 1, Definition 1.1 and Proposition 1.3; Section 3, Propositions 3.1-3.9 and Remarks 3.2-3.10). Proposition 3.9 bounds rlct_0(f) by d/mult_0(f), which for the quartic loss gives the a priori bound lambda_0 <= (p+q)N/4 used in Step 1 of Theorem 5; Remark 3.2 records real thresholds exceeding complex ones. Does not treat indefinite symmetric matrix factorizations."
+  - title: "Algebraic Geometry and Statistical Learning Theory"
+    authors:
+      - "Sumio Watanabe"
+    id: "https://doi.org/10.1017/CBO9780511800474"
+    type: book
+    location: "https://doi.org/10.1017/CBO9780511800474"
+    relationship: background
+    note: "Cambridge University Press (2009); monograph reference, paywalled full text unread. Standard foundation for real log canonical thresholds, multiplicities, and singular learning theory."
+  - title: "Evidence Slopes and Effective Dimension in Singular Linear Models"
+    authors:
+      - "Kalyaan Rao"
+    id: "https://arxiv.org/abs/2601.01238"
+    type: paper
+    location: "https://arxiv.org/abs/2601.01238"
+    relationship: background
+    note: "arXiv:2601.01238 (January 2026); open-access arXiv v1 PDF read directly (Sections 1-5, including Section 3.2 eq. (6) and Propositions 1-4). Recalls the log-evidence expansion with the (m - 1) log log n term cited in Section 1, and computes lambda = r/2 for rank-r linear regression (Proposition 2, proof sketch only)."
+  - title: "Exact Algebraic Computation of Learning Coefficients for Two-Dimensional Singular Models"
+    authors:
+      - "Grégoire Sergeant-Perthuis"
+      - "Elias Tsigaridas"
+      - "Jules Tsukahara"
+    id: "https://arxiv.org/abs/2608.20183"
+    type: paper
+    location: "https://arxiv.org/abs/2608.20183"
+    relationship: background
+    note: "arXiv:2608.20183 (August 2026); open-access arXiv v2 PDF read directly (Section 1, Definition 1.1; Section 2.2, Theorems 2.11-2.12; Section 3, Algorithm 1 and Theorems 3.1-3.4; Section 4, Definition 4.1 and Table 1). Exact algorithm for the local RLCT at the origin of bivariate polynomials over Q; the smallest case p = q = N = 1 of this paper lies in that two-variable scope, while the general (p+q)N-variable family does not."
+
+related_formalizations: []
+
+status:
+  scope: "Pure-kernel Lean 4 formalization (Solution.lean and the audited library have zero sorry, zero native_decide, and standard axioms only; local replay compares Solution.lean against Challenge.lean via comparator.json). Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations) of the companion write-up."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems operated by the author"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and pure-kernel Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems operated by the author"
+  notes: "In addition to local mechanical kernel checking via lake build, IndefiniteSymmetricRlct/Verify.lean (261 audited library declarations with zero sorry, zero native_decide, and standard axioms only), and local comparator replay against Challenge.lean via comparator.json, an automated statement-fidelity assessment recorded in the companion archive (https://mathdiscoveries.org/results/indefinite-symmetric-rlct) examined all 21 project-local definitions, all 14 compared declarations (12 main results and 2 supporting propositions), all 11 hypothesis-satisfiability witnesses plus 39 definition checks in IndefiniteSymmetricRlct/Sanity.lean, and all 32 merged static/kernel footgun flags by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (14 of 14 exact, 0 blocking findings). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "IndefiniteSymmetricRlct"
+  theorems:
+    - name: "zeroTarget_psd_base"
+      informal: "Supporting Proposition 4 (q = 0, M_0 = 0 base case): for p >= 1, N >= 1, and R > 0, the pure PSD Gram loss ||U^T U||_F^2 on paramBox p 0 N R satisfies HasVolumeScaling with RLCT p N / 4 and multiplicity 1."
+    - name: "zeroTarget_global_rlct"
+      informal: "Theorem 5 (Zero-target global RLCT and multiplicity): for p + q >= 1, N >= 1, and R > 0, K_{p,q,0} on paramBox p q N R satisfies HasVolumeScaling with (indefSymRlct p q N 0 0, indefSymMultBox p q N 0 0)."
+    - name: "nonzeroTarget_zero_rank_classification"
+      informal: "Theorem 6 (Rank classification of the zero fiber): for M_0 of real inertia signature (r_+, r_-) (r_+ <= p, r_- <= q), every real zero W satisfies r <= stackedRank W <= r + k where k = min(p - r_+, q - r_-, N - r), and every s <= k is attained."
+    - name: "nonzeroTarget_local_rlct_stratum"
+      informal: "Theorem 7 (Pointwise local RLCT, multiplicity drop, and radius dichotomy): at every real zero W_0, B_rho(W_0) scales with (lambda, m_loc(W_0)) for all rho > 0 when m_box = 1 or rank(W_0) < r + q', and splits sharply across lowerRankDist M_0 W_0 > 0 (m = 1 below, m = 2 above) when m_box = 2 and rank(W_0) = r + q'."
+    - name: "nonzeroTarget_global_compact_rlct"
+      informal: "Theorem 8 (Global compact-domain scaling): any compact W_0 containing an interior zero W_* with m_box = 1 or stackedRank W_* < r + q' scales with (indefSymRlct, indefSymMultBox)."
+    - name: "nonzeroTarget_cube_rlct"
+      informal: "Corollary 9 (Centered coordinate cubes): for p + q >= 1, N >= 1, and symmetric M_0 of feasible real inertia signature (r_+, r_-) (r_+ <= p, r_- <= q, r_+ + r_- <= N), on paramBox p q N R with R > 0 and R > sqrt(|mu_i(M_0)|) for every eigenvalue mu_i of M_0, K_{p,q,M_0} scales with (indefSymRlct p q N r_+ r_-, indefSymMultBox p q N r_+ r_-)."
+    - name: "nonzeroTarget_maximalRank_compact_rlct"
+      informal: "Theorem 10 (Pure maximal-rank compact domains): when m_box = 2, any compact W_0 with an interior zero such that every zero in W_0 (including its boundary) has stacked rank r + q' scales with (indefSymRlct, 1)."
+    - name: "gaussianQuadPopLoss_eq_integral"
+      informal: "Supporting Proposition 12 (Gaussian quadratic population squared L^2 loss): for every symmetric Delta in R^{N x N} and x ~ N(0, I_N), E[(x^T Delta x)^2] = 2 ||Delta||_F^2 + (tr Delta)^2, bounded between 2 ||Delta||_F^2 and (2 + N) ||Delta||_F^2."
+    - name: "psdGram_exact_rlct"
+      informal: "Corollary 13 (Pure PSD Gram factorization, recovering Treisman Prop. 5.1 and the undercomplete PPCA slice of Drton-McCormack-Windisch Thm. 4.1): for PSD M_0 of inertia (r_+, 0) and compact W_0 with an interior zero, ||U^T U - M_0||_F^2 scales with ([r_+(2N - r_+ + 1) + (p - r_+)(N - r_+)]/4, 1)."
+    - name: "bilinearMLP_exact_rlct"
+      informal: "Corollary 14 (Two-matrix scalar-output bilinear model at zero target, fixed unit readout, no bias, standard Gaussian squared L^2 loss): compact domains with (0, 0) in interior scale with (H(2N - H + 1)/4, 2) for H <= N and (N(N + 1)/4, 1) for H > N, while for H <= N small balls at rank-H reparameterized zeros drop to multiplicity 1."
+    - name: "fixedSignQuadNN_exact_rlct"
+      informal: "Corollary 15 (Homogeneous fixed-sign quadratic network, fixed unit signs, no bias, standard Gaussian squared L^2 loss): at feasible symmetric target M_0, compact sets satisfying Theorem 8 (containing an interior zero with m_box = 1 or stackedRank < r + q') scale with (indefSymRlct, indefSymMultBox), and sufficiently small Frobenius balls around every zero W_* scale with (indefSymRlct, indefSymMultLoc)."
+    - name: "real_gt_half_symDim_iff"
+      informal: "Corollary 16 (Real-vs-half-SymDim equality wall and unbounded ratios): 4*lambda(p,q,N;0,0) - N(N+1) = (N - min(p,q))(max(p,q) - N - 1) for min(p,q) <= N else 0; strict excess if and only if min(p,q) < N and max(p,q) >= N + 2; for N >= 1 and H_tot >= 2N, split (H_tot, 0) and (for N >= 2) split (H_tot - 1, 1) achieve exact unbounded ratios H_tot/(N+1) and (H_tot(N-1)+2)/(N(N+1)) against (H_tot - N, N)."
+    - name: "negative_neuron_strict_decrease"
+      informal: "Corollary 17 (Strict parameter non-monotonicity under adding a negative neuron): at M_0 = 0, for p >= N + 2 and q < N, lambda(p, q + 1, N) - lambda(p, q, N) = (N + 1 - p)/4 < 0; for every N >= 1, the nested chain (N + 1, 0) -> (N + 2, 0) -> (N + 2, 1) strictly increases then strictly decreases."
+    - name: "target_signature_splitting_witnesses"
+      informal: "Corollary 18 (Target-signature splitting at fixed architecture and rank): explicit diagonal targets on paramBox _ _ _ 2 realize multiplicity split at (2, 2, 3), RLCT split at (3, 3, 4), and sign-flip split at (3, 1, 2)."

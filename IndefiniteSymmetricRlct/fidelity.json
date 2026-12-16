@@ -1,0 +1,916 @@
+{
+  "schema_version": 2,
+  "target": "IndefiniteSymmetricRlct",
+  "sources_sha256": "a9d753231a9df250a43538e636f4e617bf19bcfe093a0731909b3b374ae88b16",
+  "external_hypotheses": [],
+  "open_problems": [],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "stat-ml",
+  "scope": {
+    "axiom_reports": 261,
+    "specification_definitions": 0,
+    "compared_theorems": 14,
+    "supporting": 247,
+    "note": "Counts classify the 261 axiom reports. The 21 definitions are checked separately. Sanity.lean is outside Verify.lean. Staged source and export audit only. The supplied sources_sha256 is a context identifier. Its aggregation rule was not supplied. Raw SHA-256 of the informal mathematical report is 4b48a2ff9d885c4754630768dc3c089ae6b885816bc611dea43574e2a0f7e2ba."
+  },
+  "domain_model_checks": [
+    {
+      "decl": "IndefiniteSymmetricRlct.frobeniusSq",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn & Johnson, Matrix Analysis, 2nd ed., ch. 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum ranges over all ordered entries. In particular both off-diagonal entries count for a symmetric matrix. An empty sum is zero."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.indefSymMap",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn & Johnson, Matrix Analysis, 2nd ed., chs. 0 and 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Writing S for the vertical stack gives Sᵀ diag(Iₚ,−I_q) S. Either block may have zero rows. Each signed Gram term is symmetric."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.indefSymLoss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn & Johnson, Matrix Analysis, 2nd ed., chs. 0 and 4, and ch. 5",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The full entrywise squared norm of F−M vanishes exactly on the fiber. Squaring the norm matters for the exponent."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.stackedMatrix",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn & Johnson, Matrix Analysis, 2nd ed., chs. 0 and 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sum.elim puts U and V on disjoint row sets with all N columns shared, including an empty summand."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.stackedRank",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn & Johnson, Matrix Analysis, 2nd ed., chs. 0 and 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Matrix.rank takes the real image dimension of the stack. For U=V=[1] it is one even though F has rank zero."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.paramBox",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., chs. 1-2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Both coordinate families obey absolute value ≤ R, including faces. The singleton empty block imposes no condition. The scaling claims require R positive."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.paramDist",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., chs. 1-2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Concatenating both coordinate differences gives the square root of the sum of their squared Frobenius norms. This is Euclidean distance, including at coincident pairs."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.paramFrobBall",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., chs. 1-2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The weak inequality includes the sphere. A zero radius gives the center alone, a negative radius gives the empty set and only positive radii occur in scaling."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.lowerRankDist",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, 3rd ed., chs. 1-2",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real infimum uses only points of the same fiber of strictly smaller stacked rank. At minimal rank the empty-set default is zero. C4 uses this quantity only with a nonempty lower stratum."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.matrixVolume",
+      "discipline": "stat-ml",
+      "canonical_reference": "Folland, Real Analysis, 2nd ed., §§1.5 and 2.5-2.6, and Mathlib MeasureTheory.Constructions.Pi",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Matrix.of transports nested product Lebesgue volume by a measurable equivalence. A side-2R box has volume (2R)^(mn), with mass one for zero rows or columns."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.paramVolume",
+      "discipline": "stat-ml",
+      "canonical_reference": "Folland, Real Analysis, 2nd ed., §§1.5 and 2.5-2.6, and Mathlib MeasureTheory.Measure.Prod",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product of the two σ-finite coordinate measures gives (2R)^((p+q)N) on the box. There is no normalization by the box volume."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.indefSymRlct",
+      "discipline": "stat-ml",
+      "canonical_reference": "Watanabe, Algebraic Geometry and Statistical Learning Theory (2009), chs. 4 and 6, and WBIC (2013), eqs. 18-19",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The project formula uses k=min(u,v,n) and h=max(u,v). It gives pN/4 at q=a=b=0 and N(N+1)/4 when r=N. Its meaning as an exponent comes from the scaling theorems on feasible inputs."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.indefSymMultBox",
+      "discipline": "stat-ml",
+      "canonical_reference": "Watanabe, Algebraic Geometry and Statistical Learning Theory (2009), chs. 4 and 6, and WBIC (2013), eqs. 18-19",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The log power is one precisely for u=v with 1≤v≤n. This includes v=n and excludes v=0 and v>n. The region hypotheses determine when the box value applies."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.indefSymMultLoc",
+      "discipline": "stat-ml",
+      "canonical_reference": "Watanabe, Algebraic Geometry and Statistical Learning Theory (2009), chs. 4 and 6, and WBIC (2013), eqs. 18-19",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The extra strict test t<r+v acts only in the balanced case, where k=v. The top attainable rank drops the log power from one to zero. Only ranks at actual zeros are interpreted."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.HasVolumeScaling",
+      "discipline": "stat-ml",
+      "canonical_reference": "Watanabe, Algebraic Geometry and Statistical Learning Theory (2009), chs. 4 and 6, and WBIC (2013), eqs. 18-19",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Positive finite real constants bound the sublevel volume for all sufficiently small positive ε. This specifies two-sided order with exponent λ and log power m−1. The actual polynomial losses and compact regions give Borel sublevels."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.stdInertiaMatrix",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn & Johnson, Matrix Analysis, 2nd ed., chs. 0 and 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The ordered index tests give a entries +1, then b entries −1, then zeros for a+b≤N. The signature predicate excludes counts that would exceed the available indices."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.HasRealInertiaSignature",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn & Johnson, Matrix Analysis, 2nd ed., chs. 0 and 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Over ℝ a unit determinant means invertibility. Congruence to the diagonal forces symmetry by inverse congruence. Sylvester inertia gives both counts without restricting eigenvalue sizes."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.bilinearSymMap",
+      "discipline": "stat-ml",
+      "canonical_reference": "Pearce et al., Bilinear MLPs enable weight-based mechanistic interpretability (2024), arXiv:2410.08417, interaction matrices and symmetry",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum of products (Aᵢx)(Bᵢx) has matrix sym(AᵀB). Antisymmetric parts vanish on the diagonal. The two-matrix scalar model sums the rows with unit weights and has no biases."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.gaussianQuadPopLoss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Isserlis, Biometrika 12 (1918), 134-139, fourth moments, and Mathlib Probability.Distributions.Gaussian.Real",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For a symmetric discrepancy the three Gaussian pairings yield the trace square and two Frobenius squares. Symmetry is required in C8. A nonzero skew matrix would invalidate an unrestricted expectation reading."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.bilinearMLPLoss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Pearce et al., Bilinear MLPs enable weight-based mechanistic interpretability (2024), arXiv:2410.08417, interaction matrices and symmetry, and Isserlis (1918)",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The discrepancy is the symmetrized interaction minus the target. C10 uses zero target, so C8 applies. The volume has only A and B coordinates, with no trainable third factor."
+    },
+    {
+      "decl": "IndefiniteSymmetricRlct.fixedSignQuadNNLoss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Isserlis, Biometrika 12 (1918), 134-139, fourth moments, and Mathlib Probability.Distributions.Gaussian.Real, and Horn & Johnson, Matrix Analysis, ch. 4",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The signed sum of squared linear forms equals xᵀF x. Congruence makes the target symmetric, so C8 applies to F−M. Row signs are fixed and no bias is integrated."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "lean_theorem": "IndefiniteSymmetricRlct.zeroTarget_psd_base",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p >= 1`, `N >= 1`, and every real `R > 0`, the pure PSD Gram loss `indefSymLoss 0` (`||U^T U||_F^2`) on `paramBox p 0 N R` (`[-R, R]^{p x N} x [-R, R]^{0 x N}`) under `paramVolume p 0 N` satisfies `HasVolumeScaling` with RLCT `p N / 4` and multiplicity `1`.",
+      "lean_statement_sha256": "4872890c2d8fd6ad84cd9e049dda024a049fcb761e0852b5d95c6dfedbc05c4a",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.zeroTarget_psd_base_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "lean_theorem": "IndefiniteSymmetricRlct.zeroTarget_global_rlct",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p, q, N` with `p + q >= 1` and `N >= 1`, and every real `R > 0`, `K_{p,q,0}` (`indefSymLoss 0`) on `paramBox p q N R` under `paramVolume p q N` satisfies `HasVolumeScaling` with RLCT `indefSymRlct p q N 0 0` and multiplicity `indefSymMultBox p q N 0 0`.",
+      "lean_statement_sha256": "b91d38001127163f52d0a9ec9597a969127858339db7bf0ac08f0128be0977a0",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.zeroTarget_global_rlct_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "lean_theorem": "IndefiniteSymmetricRlct.nonzeroTarget_zero_rank_classification",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p, q, N, r_+, r_-` with `p + q >= 1`, `N >= 1`, `r_+ <= p`, `r_- <= q`, and every real matrix `M_0 : R^{N x N}` satisfying `HasRealInertiaSignature M_0 r_+ r_-`, every real zero `W` with `F_{p,q}(W) = M_0` satisfies `r <= stackedRank W <= r + k` (`r = r_+ + r_-`, `k = min(min(p - r_+, q - r_-), N - r)`), and conversely every natural number `s <= k` is attained by some zero `W` with `F_{p,q}(W) = M_0` and `stackedRank W = r + s`.",
+      "lean_statement_sha256": "5336ff2b5dd807d9404bb6f7ff917abe098530925a3c0a899fcb9981958e8c65",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.nonzeroTarget_zero_rank_classification_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "lean_theorem": "IndefiniteSymmetricRlct.nonzeroTarget_local_rlct_stratum",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p, q, N, r_+, r_-` with `p + q >= 1`, `N >= 1`, `r_+ <= p`, `r_- <= q`, every `M_0 : R^{N x N}` satisfying `HasRealInertiaSignature M_0 r_+ r_-`, and any real zero `W_0` with `F_{p,q}(W_0) = M_0`:\n1. If `m_box = 1` or `stackedRank W_0 < r + q'`, then on every closed Frobenius ball `paramFrobBall W_0 rho` (`rho > 0`), `K_{p,q,M_0}` under `paramVolume p q N` satisfies `HasVolumeScaling` with `(indefSymRlct p q N r_+ r_-, indefSymMultLoc p q N r_+ r_- (stackedRank W_0))`.\n2. If `m_box = 2` and `stackedRank W_0 = r + q'`, then `0 < lowerRankDist M_0 W_0`, every `0 < rho < lowerRankDist M_0 W_0` gives `HasVolumeScaling` on `paramFrobBall W_0 rho` with `(indefSymRlct p q N r_+ r_-, 1)`, and every `rho > lowerRankDist M_0 W_0` gives `HasVolumeScaling` on `paramFrobBall W_0 rho` with `(indefSymRlct p q N r_+ r_-, 2)`.",
+      "lean_statement_sha256": "71234c643940d307ee1687f9a580cfe4a4502b49d76f5fcf3dcc774271b608e6",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.nonzeroTarget_local_rlct_stratum_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "lean_theorem": "IndefiniteSymmetricRlct.nonzeroTarget_global_compact_rlct",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p, q, N, r_+, r_-` with `p + q >= 1`, `N >= 1`, `r_+ <= p`, `r_- <= q`, every `M_0 : R^{N x N}` satisfying `HasRealInertiaSignature M_0 r_+ r_-`, and any compact set `W_0` containing an interior zero `W_*` (`W_* in interior W_0`, `F_{p,q}(W_*) = M_0`) such that `m_box = 1` or `stackedRank W_* < r + q'`, `K_{p,q,M_0}` on `W_0` under `paramVolume p q N` satisfies `HasVolumeScaling` with `(indefSymRlct p q N r_+ r_-, indefSymMultBox p q N r_+ r_-)`.",
+      "lean_statement_sha256": "8aaee8bb06cd09a3e7b9fb097b8439b77039e46d90ddcf314f8d99909a41a9c1",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.nonzeroTarget_global_compact_rlct_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "lean_theorem": "IndefiniteSymmetricRlct.nonzeroTarget_cube_rlct",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p, q, N, r_+, r_-` with `p + q >= 1`, `N >= 1`, `r_+ <= p`, `r_- <= q`, every `M_0 : R^{N x N}` satisfying `HasRealInertiaSignature M_0 r_+ r_-` with `hM : M_0.IsHermitian`, and every real `R > 0` satisfying `sqrt(|hM.eigenvalues i|) < R` for every `i : Fin N`, `K_{p,q,M_0}` on `paramBox p q N R` under `paramVolume p q N` satisfies `HasVolumeScaling` with `(indefSymRlct p q N r_+ r_-, indefSymMultBox p q N r_+ r_-)`.",
+      "lean_statement_sha256": "60c2124160cb0ef71596dcb61f0f68ec712ef93d7009ea55c87ee722a1ba2660",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.nonzeroTarget_cube_rlct_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "lean_theorem": "IndefiniteSymmetricRlct.nonzeroTarget_maximalRank_compact_rlct",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p, q, N, r_+, r_-` with `p + q >= 1`, `N >= 1`, `r_+ <= p`, `r_- <= q`, every `M_0 : R^{N x N}` satisfying `HasRealInertiaSignature M_0 r_+ r_-` with `indefSymMultBox p q N r_+ r_- = 2`, and any compact set `W_0` containing an interior zero `W_*` (`W_* in interior W_0`, `F_{p,q}(W_*) = M_0`) such that every zero `W in W_0` with `F_{p,q}(W) = M_0` (including the boundary) has maximal stacked rank `stackedRank W = r + q'`, `K_{p,q,M_0}` on `W_0` under `paramVolume p q N` satisfies `HasVolumeScaling` with `(indefSymRlct p q N r_+ r_-, 1)`.",
+      "lean_statement_sha256": "285d4df8c1b433a2bdc70784b87e0f6bdfa60841398465d91e3813125f28458b",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.nonzeroTarget_maximalRank_compact_rlct_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "lean_theorem": "IndefiniteSymmetricRlct.gaussianQuadPopLoss_eq_integral",
+      "is_main": true,
+      "informal_statement": "For every natural number `N` and every real symmetric matrix `Delta : R^{N x N}` (`Delta^T = Delta`), under the standard Gaussian product measure `Measure.pi (fun _ : Fin N => gaussianReal 0 1)`, the expectation `E[(x^T Delta x)^2]` equals `gaussianQuadPopLoss Delta = 2 ||Delta||_F^2 + (tr Delta)^2`, and satisfies the constant-multiple bounds `2 ||Delta||_F^2 <= gaussianQuadPopLoss Delta <= (2 + N) ||Delta||_F^2`.",
+      "lean_statement_sha256": "8a7cebf70224d31baae4e3f45145afa986cd1f0566fe22b1611ed323645d319b",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.gaussianQuadPopLoss_eq_integral_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "lean_theorem": "IndefiniteSymmetricRlct.psdGram_exact_rlct",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p >= 1`, `N >= 1`, `r_+ <= p`, any real matrix `M_0 : R^{N x N}` satisfying `HasRealInertiaSignature M_0 r_+ 0`, and any compact set `W_0 subseteq R^{p x N}` containing an interior zero `U_*` (`U_* in interior W_0`, `U_*^T U_* = M_0`), the pure PSD Gram loss `U |-> ||U^T U - M_0||_F^2` on `W_0` under `matrixVolume p N` satisfies `HasVolumeScaling` with RLCT `[r_+(2N - r_+ + 1) + (p - r_+)(N - r_+)] / 4` and multiplicity `1`.",
+      "lean_statement_sha256": "e13d56bce04c3630396083040f79b281c9e5da7897e7be8229a660d2f2a22998",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.psdGram_exact_rlct_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "lean_theorem": "IndefiniteSymmetricRlct.bilinearMLP_exact_rlct",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `H >= 1` and `N >= 1`, for the scalar-output Bilinear MLP Gaussian population squared `L^2` loss `bilinearMLPLoss 0` under `paramVolume H H N`:\n1. On every compact set `W_0` containing `(0, 0)` in its interior, `bilinearMLPLoss 0` satisfies `HasVolumeScaling` with `(H(2N - H + 1)/4, 2)` when `H <= N`, and with `(N(N + 1)/4, 1)` when `N < H`.\n2. When `H <= N`, for every zero `W_* = (A_*, B_*)` with `bilinearSymMap A_* B_* = 0` whose reparameterized pair `((1/2)(A_* + B_*), (1/2)(A_* - B_*))` has stacked rank `H`, there exists `rho_0 > 0` such that on every Frobenius ball `paramFrobBall W_* rho` with `0 < rho < rho_0`, `bilinearMLPLoss 0` satisfies `HasVolumeScaling` with `(H(2N - H + 1)/4, 1)`.",
+      "lean_statement_sha256": "7fd70839a88542296ff03b52ac68cc6e6b5121d43288b25836856ffaf83995ff",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.bilinearMLP_exact_rlct_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "lean_theorem": "IndefiniteSymmetricRlct.fixedSignQuadNN_exact_rlct",
+      "is_main": true,
+      "informal_statement": "For all natural numbers `p, q, N, r_+, r_-` with `p + q >= 1`, `N >= 1`, `r_+ <= p`, `r_- <= q`, and every `M_0 : R^{N x N}` satisfying `HasRealInertiaSignature M_0 r_+ r_-`, under `fixedSignQuadNNLoss M_0` and `paramVolume p q N`:\n1. For every compact set `W_0` containing an interior zero `W_*` (`W_* in interior W_0`, `F_{p,q}(W_*) = M_0`) with `m_box = 1` or `stackedRank W_* < r + q'`, `fixedSignQuadNNLoss M_0` on `W_0` satisfies `HasVolumeScaling` with `(indefSymRlct p q N r_+ r_-, indefSymMultBox p q N r_+ r_-)`.\n2. For every zero `W_*` with `F_{p,q}(W_*) = M_0`, there exists `rho_0 > 0` such that on every closed Frobenius ball `paramFrobBall W_* rho` with `0 < rho < rho_0`, `fixedSignQuadNNLoss M_0` satisfies `HasVolumeScaling` with `(indefSymRlct p q N r_+ r_-, indefSymMultLoc p q N r_+ r_- (stackedRank W_*))`.",
+      "lean_statement_sha256": "7ce841a004c4ee80489b07f9dc447e7b993b75be2a31f5af880b7a06d6fa9e76",
+      "nonvacuous_witness": "IndefiniteSymmetricRlct.Sanity.fixedSignQuadNN_exact_rlct_nonvacuous",
+      "witness_coverage": "required",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "lean_theorem": "IndefiniteSymmetricRlct.real_gt_half_symDim_iff",
+      "is_main": true,
+      "informal_statement": "At `M_0 = 0`, for all natural numbers `p, q, N`:\n1. `4 * lambda(p, q, N; 0, 0) - N(N + 1)` equals `(N - min(p, q))(max(p, q) - N - 1)` when `min(p, q) <= N`, and `0` when `min(p, q) > N`.\n2. `lambda(p, q, N; 0, 0) > N(N + 1)/4` holds iff `min(p, q) < N` and `max(p, q) >= N + 2`.\n3. For all natural numbers `N >= 1` and `H_tot >= 2N`, `lambda(H_tot - N, N, N; 0, 0) = N(N + 1)/4`, `lambda(H_tot, 0, N; 0, 0) / lambda(H_tot - N, N, N; 0, 0) = H_tot / (N + 1)`, and when `N >= 2`, `lambda(H_tot - 1, 1, N; 0, 0) / lambda(H_tot - N, N, N; 0, 0) = (H_tot(N - 1) + 2) / (N(N + 1))`.\n4. For every natural number `N >= 1` and every real bound `B`, there exists `H_tot >= 2N` such that `B < lambda(H_tot, 0, N; 0, 0) / lambda(H_tot - N, N, N; 0, 0)` and, when `N >= 2`, `B < lambda(H_tot - 1, 1, N; 0, 0) / lambda(H_tot - N, N, N; 0, 0)`.",
+      "lean_statement_sha256": "7eb7185ac8f3ffe7679a63f4977ac6da8211afb35f8c5cf5a9ab258f8d78e562",
+      "nonvacuous_witness": "",
+      "witness_coverage": "inapplicable",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "lean_theorem": "IndefiniteSymmetricRlct.negative_neuron_strict_decrease",
+      "is_main": true,
+      "informal_statement": "At `M_0 = 0`:\n1. For all natural numbers `p, q, N` with `p >= N + 2` and `q < N`, `lambda(p, q + 1, N; 0, 0) - lambda(p, q, N; 0, 0) = (N + 1 - p)/4` and `lambda(p, q + 1, N; 0, 0) < lambda(p, q, N; 0, 0)`.\n2. For every natural number `N >= 1`, `lambda(N + 1, 0, N; 0, 0) < lambda(N + 2, 0, N; 0, 0)` and `lambda(N + 2, 1, N; 0, 0) < lambda(N + 2, 0, N; 0, 0)`.",
+      "lean_statement_sha256": "d79a24f067b6459a7820556124c9915458b0e07c717dbf99837a5e9d5d9247d7",
+      "nonvacuous_witness": "",
+      "witness_coverage": "inapplicable",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "id": "C14",
+      "claim_id": "C14",
+      "lean_theorem": "IndefiniteSymmetricRlct.target_signature_splitting_witnesses",
+      "is_main": true,
+      "informal_statement": "For each of the six explicit diagonal targets `stdInertiaMatrix N r_+ r_-` on `paramBox p q N 2` under `paramVolume p q N`, both the closed-form functions `(indefSymRlct, indefSymMultBox)` and proved `HasVolumeScaling` realize:\n1. `(p, q, N) = (2, 2, 3)`, rank `2`: `(r_+, r_-) = (1, 1) -> (3, 2)` vs `(2, 0) -> (3, 1)` (multiplicity split).\n2. `(p, q, N) = (3, 3, 4)`, rank `3`: `(r_+, r_-) = (2, 1) -> (5, 1)` vs `(3, 0) -> (21/4, 1)` (RLCT split).\n3. `(p, q, N) = (3, 1, 2)`, rank `1`: `(r_+, r_-) = (1, 0) -> (3/2, 1)` vs `(0, 1) -> (7/4, 1)` (sign-flip split).",
+      "lean_statement_sha256": "623eb123aa413ff09b43a907a6ceb5dda5dd9b326707610d26ba7892bdc1b816",
+      "nonvacuous_witness": "",
+      "witness_coverage": "inapplicable",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "file": "Challenge.lean",
+      "line": 129,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.HasVolumeScaling",
+      "snippet": "∃ c₁ c₂ ε₀ : ℝ, 0 < c₁ ∧ c₁ ≤ c₂ ∧ 0 < ε₀ ∧ ε₀ < 1 / 2 ∧",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The cutoff 1/2 is real with denominator 2>0. Its strict positivity leaves room for ε₀ and ε₀/2 tests the nonempty range."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 131,
+      "kind": "junk_value_api",
+      "declaration": "IndefiniteSymmetricRlct.HasVolumeScaling",
+      "snippet": "ENNReal.ofReal (c₁ * ε ^ lam * (-Real.log ε) ^ (m - 1)) ≤",
+      "source": "static",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both logs use 0<ε<ε₀<1/2. Thus −log ε>0 and ε^λ>0, so both positive real bounds survive conversion by ofReal."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 131,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.HasVolumeScaling",
+      "snippet": "ENNReal.ofReal (c₁ * ε ^ lam * (-Real.log ε) ^ (m - 1)) ≤",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The first conjunct requires 1≤m. Both natural powers have exponent m−1, exactly zero for m=1 and one for m=2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 166,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.bilinearMLPLoss",
+      "snippet": "gaussianQuadPopLoss (bilinearSymMap w.1 w.2 - M₀)",
+      "source": "static",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The interaction and target are N by N real matrices. Subtraction is entrywise signed arithmetic, with no subtraction on dimensions."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 323,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.bilinearMLP_exact_rlct",
+      "snippet": "(((H : ℝ) * (2 * (N : ℝ) - (H : ℝ) + 1)) / 4) 2) ∧",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both branch exponents divide by real 4. Both transformed blocks are scaled by real 1/2, so neither denominator can vanish."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 323,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.bilinearMLP_exact_rlct",
+      "snippet": "(((H : ℝ) * (2 * (N : ℝ) - (H : ℝ) + 1)) / 4) 2) ∧",
+      "source": "static",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The term 2N−H+1 uses real casts, and H≤N in the branch using it. The half-difference is also a real matrix operation."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 156,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.bilinearSymMap",
+      "snippet": "(1 / 2 : ℝ) • (Aᵀ * B + Bᵀ * A)",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The explicit real scalar 1/2 divides by 2>0 and retains both cross terms, giving xᵀT x=(Ax)ᵀ(Bx)."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 171,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.fixedSignQuadNNLoss",
+      "snippet": "gaussianQuadPopLoss (indefSymMap w.1 w.2 - M₀)",
+      "source": "static",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The signed Gram map and target have the same real matrix type. Negative discrepancy entries are retained before the loss is taken."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 350,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.fixedSignQuadNN_exact_rlct",
+      "snippet": "stackedRank WStar < rPlus + rMinus + (q - rMinus)) →",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The compact rank test uses q−b with b≤q. The remaining residual sizes in λ and the multiplicities obey a≤p and a+b≤N by capacity and inertia."
+    },
+    {
+      "declaration": "IndefiniteSymmetricRlct.gaussianQuadPopLoss_eq_integral",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api",
+      "source": "kernel",
+      "sources": [
+        "kernel"
+      ],
+      "justification": "The lemmas integrable_pow_gaussianReal_std and integrable_four_point_gaussian_pi and the finite sums in the proof of gaussianQuadPopLoss_eq_integral establish integrability of coordinate powers, products with repeated indices and the finite expansion. The integrand is a nonnegative square, identically zero for N=0. There is no fallback to the nonintegrable value."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 45,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.indefSymLoss",
+      "snippet": "frobeniusSq (indefSymMap w.1 w.2 - M₀)",
+      "source": "static",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "F−M subtracts N by N real matrices before summing entry squares. Either sign is allowed, with no natural subtraction."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 40,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.indefSymMap",
+      "snippet": "Uᵀ * U - Vᵀ * V",
+      "source": "static",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Both Gram matrices are real N by N even if one row set is empty. Subtraction keeps the sign of each difference."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 110,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.indefSymMultBox",
+      "snippet": "let p' := p - rPlus",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The applications have a≤p, b≤q and a+b≤N, including zero signature and each explicit diagonal. The test 1≤v excludes zero residual width."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 119,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.indefSymMultLoc",
+      "snippet": "let p' := p - rPlus",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The same capacity bounds a≤p, b≤q and signature bound r≤N make u,v,n genuine differences. The rank cut uses addition r+v and a strict comparison."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 104,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.indefSymRlct",
+      "snippet": "((pBar : ℝ) - (k : ℝ)) * ((N' : ℝ) - (k : ℝ)))) / 4",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The complete numerator is real and divided once by 4>0. The casts precede differences involving k, which satisfies k≤h and k≤n."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 96,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.indefSymRlct",
+      "snippet": "let p' := p - rPlus",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The three natural residuals are exact because a≤p, b≤q and r≤N. Zero-signature specializations subtract zero, and the six concrete inputs meet these bounds. No infeasible tuple is used as a model."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 78,
+      "kind": "junk_value_api",
+      "declaration": "IndefiniteSymmetricRlct.lowerRankDist",
+      "snippet": "sInf {d : ℝ | ∃ w : Matrix (Fin p) (Fin N) ℝ × Matrix (Fin q) (Fin N) ℝ,",
+      "source": "static",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "In C4, m_box=2 implies v≥1 and t=r+v>r. C3 at s=0 gives a lower-rank zero. Distances are bounded below by zero. The lower-rank fiber is closed by minors and omits the center, giving a positive gap. See the proof of nonzeroTarget_local_rlct_stratum. No empty infimum is used."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 398,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.negative_neuron_strict_decrease",
+      "snippet": "((N : ℝ) + 1 - (p : ℝ)) / 4 ∧",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The difference formula has constant real denominator 4>0, so the sign of N+1−p is preserved."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 397,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.negative_neuron_strict_decrease",
+      "snippet": "indefSymRlct p (q + 1) N 0 0 - indefSymRlct p q N 0 0 =",
+      "source": "static",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The two λ values and N+1−p are real, with N and p cast before subtraction. The negative change at p=N+2 is −1/4. Only q+1 is a natural width update here."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 262,
+      "kind": "junk_value_api",
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_cube_rlct",
+      "snippet": "(hEig : ∀ i : Fin N, Real.sqrt |hM.eigenvalues i| < R) :",
+      "source": "static",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Every eigenvalue is real and its absolute value is nonnegative, even at zero. The separate strict inequality places the square root below R."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 250,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_global_compact_rlct",
+      "snippet": "stackedRank WStar < rPlus + rMinus + (q - rMinus)) :",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The only explicit width difference in the disjunction is q−b, with b≤q. It remains exact even for equality and a zero negative block."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 224,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_local_rlct_stratum",
+      "snippet": "stackedRank W₀ < rPlus + rMinus + (q - rMinus)) →",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The two branches use the same q−b with b≤q. When the distance is invoked, balance additionally requires 1≤q−b≤N−r."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 278,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_maximalRank_compact_rlct",
+      "snippet": "stackedRank W = rPlus + rMinus + (q - rMinus)) :",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The bound b≤q protects q−b for every point tested. Multiplicity two implies k=q−b≥1, so r+(q−b) is precisely the attainable maximum."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 204,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.nonzeroTarget_zero_rank_classification",
+      "snippet": "min (min (p - rPlus) (q - rMinus)) (N - (rPlus + rMinus))) ∧",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both occurrences of min(p−a,q−b,N−r) have a≤p, b≤q and r≤N from the signature. A zero residual yields k=0 and still admits s=0."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 66,
+      "kind": "junk_value_api",
+      "declaration": "IndefiniteSymmetricRlct.paramDist",
+      "snippet": "Real.sqrt (frobeniusSq (w₁.1 - w₂.1) + frobeniusSq (w₁.2 - w₂.2))",
+      "source": "static",
+      "details": [
+        "Real.sqrt"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The radicand is a sum of two finite sums of real squares. It is always nonnegative, with zero exactly at identical pairs."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 66,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.paramDist",
+      "snippet": "Real.sqrt (frobeniusSq (w₁.1 - w₂.1) + frobeniusSq (w₁.2 - w₂.2))",
+      "source": "static",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "Each subtraction is between matrices in the same real block. Squaring happens after signed subtraction, so reversing the pair preserves the distance."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 307,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.psdGram_exact_rlct",
+      "snippet": "((p : ℝ) - (rPlus : ℝ)) * ((N : ℝ) - (rPlus : ℝ))) / 4) 1",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The full PSD expression is a real numerator over 4>0, also for rank zero or full rank."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 305,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.psdGram_exact_rlct",
+      "snippet": "(fun U : Matrix (Fin p) (Fin N) ℝ => frobeniusSq (Uᵀ * U - M₀)) W₀",
+      "source": "static",
+      "details": [],
+      "sources": [
+        "static"
+      ],
+      "justification": "The Gram discrepancy uses real entries. All scalar differences use real casts, with a≤p and a≤N ensuring both residual factors are nonnegative."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 376,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.real_gt_half_symDim_iff",
+      "snippet": "((N : ℝ) * ((N : ℝ) + 1)) / 4 < indefSymRlct p q N 0 0 ↔",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The constant 4 is real and positive. When ratios occur, N≥1 and H≥2N give D=λ(H−N,N,N)=N(N+1)/4>0. N+1 and N(N+1) are positive as well. The second ratio is required only for N≥2."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 371,
+      "kind": "nat_truncating_sub",
+      "declaration": "IndefiniteSymmetricRlct.real_gt_half_symDim_iff",
+      "snippet": "4 * indefSymRlct p q N 0 0 - (N : ℝ) * ((N : ℝ) + 1) =",
+      "source": "static",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "In both ratio clauses H≥2N and N≥1 ensure H≥N and H≥1. Thus H−N and H−1 are exact natural differences. The signed factorization uses real casts even when the larger width is below N."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 420,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.target_signature_splitting_witnesses",
+      "snippet": "indefSymRlct 3 3 4 3 0 = 21 / 4 ∧ indefSymMultBox 3 3 4 3 0 = 1 ∧",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "Both the formula equalities and the box scalings use real 21/4, 3/2 and 7/4. The denominators are positive constants."
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 181,
+      "kind": "division_operator",
+      "declaration": "IndefiniteSymmetricRlct.zeroTarget_psd_base",
+      "snippet": "(paramBox p 0 N R) (((p : ℝ) * (N : ℝ)) / 4) 1",
+      "source": "static",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ],
+      "justification": "The numerator casts p and N to reals before multiplication and division by 4. At p=N=1 the exponent is 1/4, preserving the fractional value."
+    }
+  ]
+}
