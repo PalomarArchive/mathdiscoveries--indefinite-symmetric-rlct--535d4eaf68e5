@@ -8,7 +8,7 @@ Companion write-up and archive: <https://mathdiscoveries.org/results/indefinite-
 
 ## Compared Declarations (12 Main Results + 2 Supporting Propositions = 14 of 14 Exact)
 
-All 14 declarations listed in `comparator.json` (12 main theorems/corollaries plus 2 supporting propositions, marked `[support]`) are specified in `Challenge.lean` and proved in `IndefiniteSymmetricRlct` (re-exported by `Solution.lean`):
+All 14 declarations listed in `comparator.json` (12 main theorems/corollaries plus 2 supporting propositions, `zeroTarget_psd_base` and `gaussianQuadPopLoss_eq_integral`, marked as supporting below) are specified in `Challenge.lean` and proved in `IndefiniteSymmetricRlct` (re-exported by `Solution.lean`). In `IndefiniteSymmetricRlct/fidelity.json`, all 14 compared declarations carry `is_main: true` to track full 14-of-14 Comparator coverage rather than main-vs-supporting result role:
 
 1. `IndefiniteSymmetricRlct.zeroTarget_psd_base` *(supporting Proposition 4)*
 2. `IndefiniteSymmetricRlct.zeroTarget_global_rlct` *(Theorem 5)*
@@ -27,12 +27,12 @@ All 14 declarations listed in `comparator.json` (12 main theorems/corollaries pl
 
 ## Verification Surface
 
-- `Challenge.lean`: Frozen specification containing all 21 project-local definitions and all 14 compared declarations (12 main results and 2 supporting propositions).
+- `Challenge.lean`: Frozen specification containing all 21 Challenge definitions (the public specification surface, distinct from the 70 custom definitions across the broader implementation library inventoried in `IndefiniteSymmetricRlct/receipt.json`) and all 14 compared declarations (12 main results and 2 supporting propositions).
 - `Solution.lean`: Re-exports `IndefiniteSymmetricRlct` without introducing additional axioms or `sorry`.
 - `comparator.json`: Lists all 14 compared declarations under permitted axioms `propext`, `Classical.choice`, and `Quot.sound` (`0 sorry` outside `Challenge.lean`, `0 native_decide`).
 - `IndefiniteSymmetricRlct/Sanity.lean`: 50 named theorems: 16 affirmative and 23 negative definition checks across the 21 specification definitions, plus 11 hypothesis-satisfiability witnesses covering all 11 binder-bearing compared declarations (the remaining 3 are closed propositions).
 - `IndefiniteSymmetricRlct/Verify.lean` and `IndefiniteSymmetricRlct/axioms.out`: `#print axioms` reports for 261 explicitly listed public theorems and lemmas (14 compared + 247 helper lemmas, excluding the 50 `Sanity.lean` declarations).
-- `IndefiniteSymmetricRlct/receipt.json` and `IndefiniteSymmetricRlct/fidelity.json`: Kernel verification receipt and automated statement-fidelity assessment (`14 of 14` declarations exact, `0` blocking reds, `21 of 21` domain-model checks exact, `32 of 32` merged footguns verified safe).
+- `IndefiniteSymmetricRlct/receipt.json` and `IndefiniteSymmetricRlct/fidelity.json`: Recorded package-side Lean 4 kernel verification receipt (`14` theorem statements and `21` Challenge definitions compared against `Challenge.lean`, `70` custom definitions inventoried across the broader implementation library; official Palomar Comparator verification pending) and automated statement-fidelity assessment (`14 of 14` compared declarations exact, `0` blocking findings, `21 of 21` Challenge definition domain-model checks exact, `32 of 32` merged footguns verified safe; `fidelity.json` sets `is_main: true` on all 14 compared declarations to track full 14-of-14 Comparator coverage, while the companion preprint and release metadata distinguish 12 main results and 2 supporting propositions, `zeroTarget_psd_base` and `gaussianQuadPopLoss_eq_integral`).
 
 ## Build and Comparator Replay
 

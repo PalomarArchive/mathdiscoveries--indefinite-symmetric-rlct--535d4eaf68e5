@@ -23,7 +23,7 @@ sources:
     location: "https://mathdiscoveries.org/results/indefinite-symmetric-rlct"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion write-up and archive. Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations in Solution.lean and the audited library use zero sorry, zero native_decide, and standard axioms only, checked locally with the Lean 4 comparator tool against Challenge.lean). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion write-up and archive. Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations in Solution.lean and the audited library use zero sorry outside Challenge.lean, zero native_decide, and standard axioms only). Package-side Lean 4 kernel comparison recorded in IndefiniteSymmetricRlct/receipt.json compares Solution.lean against Challenge.lean across all 14 theorem statements and all 21 Challenge definitions (official Palomar Comparator verification pending). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Arcs, varieties of complexes, and the learning coefficient of reduced-rank regression"
     authors:
       - "Zachary Treisman"
@@ -178,7 +178,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Pure-kernel Lean 4 formalization (Solution.lean and the audited library have zero sorry, zero native_decide, and standard axioms only; local replay compares Solution.lean against Challenge.lean via comparator.json). Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations) of the companion write-up."
+  scope: "Pure-kernel Lean 4 formalization (Solution.lean and the audited library use zero sorry outside Challenge.lean, zero native_decide, and standard axioms only). Package-side Lean 4 kernel comparison recorded in IndefiniteSymmetricRlct/receipt.json compares Solution.lean against Challenge.lean across all 14 theorem statements and all 21 Challenge definitions (official Palomar Comparator verification pending). Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations) of the companion write-up."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -204,7 +204,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI review systems operated by the author"
-  notes: "In addition to local mechanical kernel checking via lake build, IndefiniteSymmetricRlct/Verify.lean (261 audited library declarations with zero sorry, zero native_decide, and standard axioms only), and local comparator replay against Challenge.lean via comparator.json, an automated statement-fidelity assessment recorded in the companion archive (https://mathdiscoveries.org/results/indefinite-symmetric-rlct) examined all 21 project-local definitions, all 14 compared declarations (12 main results and 2 supporting propositions), all 11 hypothesis-satisfiability witnesses plus 39 definition checks in IndefiniteSymmetricRlct/Sanity.lean, and all 32 merged static/kernel footgun flags by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (14 of 14 exact, 0 blocking findings). No human mathematician has yet refereed the proof."
+  notes: "Local mechanical checking used lake build and IndefiniteSymmetricRlct/Verify.lean (261 audited library declarations with zero sorry outside Challenge.lean, zero native_decide, and standard axioms only). Package-side Lean 4 kernel comparison recorded in IndefiniteSymmetricRlct/receipt.json compares Solution.lean against Challenge.lean across all 14 theorem statements and all 21 Challenge definitions (official Palomar Comparator verification pending). An automated statement-fidelity assessment recorded in IndefiniteSymmetricRlct/fidelity.json and the companion archive (https://mathdiscoveries.org/results/indefinite-symmetric-rlct) examined all 21 Challenge definitions (the public specification surface in Challenge.lean, distinct from the 70 custom definitions across the broader implementation library inventoried in IndefiniteSymmetricRlct/receipt.json), all 14 compared declarations (12 main results and 2 supporting propositions, zeroTarget_psd_base and gaussianQuadPopLoss_eq_integral; IndefiniteSymmetricRlct/fidelity.json sets is_main: true on all 14 compared declarations to track full 14-of-14 Comparator coverage rather than main-vs-supporting role), all 11 hypothesis-satisfiability witnesses plus 39 definition checks in IndefiniteSymmetricRlct/Sanity.lean, and all 32 merged static/kernel footgun flags by mapping and comparing each formal declaration against the informal mathematical statements of the companion write-up (14 of 14 exact, 0 blocking findings). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "IndefiniteSymmetricRlct"
