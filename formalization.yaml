@@ -18,12 +18,12 @@ sources:
   - title: "Exact RLCT, Rank-Stratum Multiplicity, and Signature Transitions in Indefinite Symmetric Matrix Factorization"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/indefinite-symmetric-rlct"
+    id: "https://doi.org/10.5281/zenodo.25316212"
     type: paper
-    location: "https://mathdiscoveries.org/results/indefinite-symmetric-rlct"
+    location: "https://doi.org/10.5281/zenodo.25316212"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion write-up and archive. Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations in Solution.lean and the audited library use zero sorry outside Challenge.lean, zero native_decide, and standard axioms only). Package-side Lean 4 kernel comparison recorded in IndefiniteSymmetricRlct/receipt.json compares Solution.lean against Challenge.lean across all 14 theorem statements and all 21 Challenge definitions (official Palomar Comparator verification pending). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion write-up and archive. Covers all 12 main results and 2 supporting propositions (14 of 14 compared declarations in Solution.lean and the audited library use zero sorry outside Challenge.lean, zero native_decide, and standard axioms only). Package-side Lean 4 kernel comparison recorded in IndefiniteSymmetricRlct/receipt.json compares Solution.lean against Challenge.lean across all 14 theorem statements and all 21 Challenge definitions (official Palomar Comparator verification pending). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/indefinite-symmetric-rlct."
   - title: "Arcs, varieties of complexes, and the learning coefficient of reduced-rank regression"
     authors:
       - "Zachary Treisman"
