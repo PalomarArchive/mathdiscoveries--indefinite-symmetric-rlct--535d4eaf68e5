@@ -14,9 +14,10 @@ Provides:
 - Explicit orthogonal Householder alignment matrices `householderMat u` sending `u ↦ ‖u‖ e₀`
   with exact pure-algebra near-identity bound `‖(Q_u - I) z‖ ≤ 2 ‖u - e₀‖ ‖z‖` on `{u₀ ≥ 0}`.
 - Rank-1 determinant identity `det(I + c v vᵀ) = 1 + c ‖v‖²`.
-- Globally smooth, division-free Schur square root `B = I - (a²(1+γ))⁻¹ v vᵀ` satisfying
-  `Bᵀ = B`, `B² = I - a⁻² v vᵀ`, `det B = γ`, explicit inverse `B⁻¹`, and operator/Frobenius
-  distortion bounds (valid uniformly including `v = 0` and `q = 0`).
+- Schur square root `B = I - (a²(1+γ))⁻¹ v vᵀ`, smooth on the positive-denominator pivot domain
+  (`a > 0`, `γ > 0`, `a²(1 - γ²) = ‖v‖²`) and avoiding division by `‖v‖²` so it remains valid
+  uniformly at `v = 0` and `q = 0`, satisfying `Bᵀ = B`, `B² = I - a⁻² v vᵀ`, `det B = γ`,
+  explicit inverse `B⁻¹`, and operator/Frobenius distortion bounds.
 - Exact block-matrix loss identities for both isotropic zero-target alignment and positive-pivot
   Schur elimination.
 -/
@@ -445,7 +446,8 @@ lemma det_one_add_smul_vecMulVec {q : ℕ} (c : ℝ) (v : Fin q → ℝ) :
 noncomputable def schurAMat {q : ℕ} (a : ℝ) (v : Fin q → ℝ) : Matrix (Fin q) (Fin q) ℝ :=
   1 - (a ^ 2)⁻¹ • Matrix.vecMulVec v v
 
-/-- Globally smooth, division-free Schur square root `B = I_q - (a²(1+γ))⁻¹ v vᵀ`. -/
+/-- Schur square root `B = I_q - (a²(1+γ))⁻¹ v vᵀ`, smooth on the positive-denominator pivot domain
+(`a > 0`, `γ > 0`, `a²(1 - γ²) = ‖v‖²`) and avoiding division by `‖v‖²` (hence valid at `v = 0`). -/
 noncomputable def schurBMat {q : ℕ} (a γ : ℝ) (v : Fin q → ℝ) : Matrix (Fin q) (Fin q) ℝ :=
   1 - (a ^ 2 * (1 + γ))⁻¹ • Matrix.vecMulVec v v
 

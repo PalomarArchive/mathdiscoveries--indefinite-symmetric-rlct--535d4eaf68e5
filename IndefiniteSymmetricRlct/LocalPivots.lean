@@ -13,8 +13,9 @@ public import IndefiniteSymmetricRlct.ZeroTarget
 Proves the two elementary two-sided Frobenius-ball recursions:
 1. `local_positive_pivot_scaling`: for `M = diag(1, M₂)` at canonical zero
    `W_* = ((e₀; (0; T_*)), (0; S_*))`, small-ball scaling `(λ_res, m_res)` at `(T_*, S_*)`
-   implies small-ball scaling `((n + 1)/2 + λ_res, m_res)` at `W_*` (using the globally smooth,
-   division-free Schur square root `schurBMat` and near-identity `householderMat`).
+   implies small-ball scaling `((n + 1)/2 + λ_res, m_res)` at `W_*` (using the Schur square root
+   `schurBMat`, smooth on the positive-denominator pivot domain `a > 0, γ > 0` without dividing by
+   `‖v‖²`, and near-identity `householderMat`).
 2. `local_negative_pivot_scaling`: immediate swap/negation corollary for `M = diag(-1, M₂)`.
 3. `local_isotropic_pivot_scaling`: for `M = 0` at canonical rank-`≥ 1` zero
    `W_* = ((e₀; (0; T_*)), (e₀; (0; S_*)))`, small-ball scaling `(λ_res, m_res)` at `(T_*, S_*)`

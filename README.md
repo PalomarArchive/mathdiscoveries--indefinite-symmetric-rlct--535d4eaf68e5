@@ -2,7 +2,7 @@
 
 > Generated and machine-checked by AI systems. No human mathematician has yet refereed the proof.
 
-Standalone pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of the exact Real Log Canonical Threshold (RLCT), global and pointwise rank-stratum multiplicity, compact-domain scaling, and signature phase transitions for indefinite symmetric matrix factorization `K_{p,q,M_0}(U, V) = ||U^T U - V^T V - M_0||_F^2`, pure PSD Gram factorization (recovering Treisman 2026, Proposition 5.1, and the undercomplete PPCA slice of Drton, McCormack, and Windisch 2026), bias-free fixed-unit-readout zero-target two-matrix bilinear models, and homogeneous fixed-sign quadratic networks under standard Gaussian squared L^2 loss.
+Standalone pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of the exact Real Log Canonical Threshold (RLCT), global and pointwise rank-stratum multiplicity, compact-domain scaling, and signature phase transitions for indefinite symmetric matrix factorization `K_{p,q,M_0}(U, V) = ||U^T U - V^T V - M_0||_F^2`, pure PSD Gram factorization (recovering Treisman 2026, Proposition 5.1, and the noiseless Gram exponent corresponding to the undercomplete PPCA slice of Drton, McCormack, and Windisch 2026 minus the scalar-noise contribution of `1/2`), bias-free fixed-unit-readout zero-target two-matrix bilinear models, and homogeneous fixed-sign quadratic networks under standard Gaussian squared L^2 loss.
 
 Companion write-up and archive: <https://mathdiscoveries.org/results/indefinite-symmetric-rlct>.
 

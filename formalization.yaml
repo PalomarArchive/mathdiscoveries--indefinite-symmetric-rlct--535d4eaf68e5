@@ -226,7 +226,7 @@ alignment:
     - name: "gaussianQuadPopLoss_eq_integral"
       informal: "Supporting Proposition 12 (Gaussian quadratic population squared L^2 loss): for every symmetric Delta in R^{N x N} and x ~ N(0, I_N), E[(x^T Delta x)^2] = 2 ||Delta||_F^2 + (tr Delta)^2, bounded between 2 ||Delta||_F^2 and (2 + N) ||Delta||_F^2."
     - name: "psdGram_exact_rlct"
-      informal: "Corollary 13 (Pure PSD Gram factorization, recovering Treisman Prop. 5.1 and the undercomplete PPCA slice of Drton-McCormack-Windisch Thm. 4.1): for PSD M_0 of inertia (r_+, 0) and compact W_0 with an interior zero, ||U^T U - M_0||_F^2 scales with ([r_+(2N - r_+ + 1) + (p - r_+)(N - r_+)]/4, 1)."
+      informal: "Corollary 13 (Pure PSD Gram factorization, recovering Treisman Prop. 5.1 and matching the undercomplete PPCA slice of Drton-McCormack-Windisch Thm. 4.1 minus the scalar-noise contribution of 1/2): for PSD M_0 of inertia (r_+, 0) and compact W_0 with an interior zero, ||U^T U - M_0||_F^2 scales with ([r_+(2N - r_+ + 1) + (p - r_+)(N - r_+)]/4, 1)."
     - name: "bilinearMLP_exact_rlct"
       informal: "Corollary 14 (Two-matrix scalar-output bilinear model at zero target, fixed unit readout, no bias, standard Gaussian squared L^2 loss): compact domains with (0, 0) in interior scale with (H(2N - H + 1)/4, 2) for H <= N and (N(N + 1)/4, 1) for H > N, while for H <= N small balls at rank-H reparameterized zeros drop to multiplicity 1."
     - name: "fixedSignQuadNN_exact_rlct"

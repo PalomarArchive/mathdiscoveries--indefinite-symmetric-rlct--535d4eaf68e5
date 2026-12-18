@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "target": "IndefiniteSymmetricRlct",
-  "sources_sha256": "a9d753231a9df250a43538e636f4e617bf19bcfe093a0731909b3b374ae88b16",
+  "sources_sha256": "30a7103d163d7436171e2a7171e42998f69d473e2dc7e21d748bdb95279cd07d",
   "external_hypotheses": [],
   "open_problems": [],
   "verdict": "PASS",
@@ -912,5 +912,6 @@
       ],
       "justification": "The numerator casts p and N to reals before multiplication and division by 4. At p=N=1 the exponent is 1/4, preserving the fractional value."
     }
-  ]
+  ],
+  "shipped_source_files": 12
 }
