@@ -463,7 +463,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "IndefiniteSymmetricRlct/Sanity.lean",
   "source_files": 12,
-  "sources_sha256": "30a7103d163d7436171e2a7171e42998f69d473e2dc7e21d748bdb95279cd07d",
+  "sources_sha256": "80bb6dd7dc5d476179fae2cd48b1ffecfd7b29208f42df0f6e44d05cf6e4d6b1",
   "per_file_sha256": {
     "IndefiniteSymmetricRlct.lean": "d9f304409813e3e99f91bd9e1a541ed2170dbaf0cc732a3a0eb5f67de34930c4",
     "IndefiniteSymmetricRlct/Corollaries.lean": "dadaf5f0c55ebb7adacb8df99f4f039c49f83bddad78ab7397b3fb6480e02b0c",
@@ -474,12 +474,12 @@
     "IndefiniteSymmetricRlct/NonzeroTarget.lean": "adb62e9eb0dcd74d89a780fbec91981aea84bc5be84d7b10efd71cbcd832f1e6",
     "IndefiniteSymmetricRlct/Sanity.lean": "5e07417b090d9968a0f3738d24f377562c4298c5921e5108047c192be67acfec",
     "IndefiniteSymmetricRlct/ShellAndRadial.lean": "5e7bf5693e50583540d403deed6d7b3c540a4d9033440f12bf3c158b56f7bd10",
-    "IndefiniteSymmetricRlct/Verify.lean": "e63383c278bfb3aceda7ad179805db2e0cc4fd40cf65babb103670c213ea35c1",
+    "IndefiniteSymmetricRlct/Verify.lean": "dff99f0e45b2db607da2d725f6e8fb09c232727c5b99113c957ecd18a09a10ce",
     "IndefiniteSymmetricRlct/WittInertia.lean": "4e3c949fa8ae41059b91aa4a1ee11f3ff211dd2c5b4149484e7aef968531b84e",
     "IndefiniteSymmetricRlct/ZeroTarget.lean": "cb7d92d067dfb57776142f68fecf9c325f704a7e5c794b3073373f341c972470"
   },
   "inputs_sha256": {
-    "IndefiniteSymmetricRlct/Verify.lean": "e63383c278bfb3aceda7ad179805db2e0cc4fd40cf65babb103670c213ea35c1",
+    "IndefiniteSymmetricRlct/Verify.lean": "dff99f0e45b2db607da2d725f6e8fb09c232727c5b99113c957ecd18a09a10ce",
     "IndefiniteSymmetricRlct.lean": "d9f304409813e3e99f91bd9e1a541ed2170dbaf0cc732a3a0eb5f67de34930c4",
     "IndefiniteSymmetricRlct/Corollaries.lean": "dadaf5f0c55ebb7adacb8df99f4f039c49f83bddad78ab7397b3fb6480e02b0c",
     "IndefiniteSymmetricRlct/Defs.lean": "401591757ac72676fef7303a35a255f3593bf43405ea636393235904a008f522",

@@ -10,7 +10,7 @@ public import IndefiniteSymmetricRlct
 /-!
 # Axiom Verification (`IndefiniteSymmetricRlct.Verify`)
 
-Audits every public theorem and lemma in the import closure of `IndefiniteSymmetricRlct`
+Audits the 261 explicitly listed project theorems and lemmas of `IndefiniteSymmetricRlct`
 (including all 14 theorems compared in `comparator.json`) via `#print axioms`.
 -/
 
